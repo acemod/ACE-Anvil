@@ -3,18 +3,66 @@ GameProject {
  GUID "C28D51238DE842DD"
  TITLE "ACE Inventory"
  Dependencies {
-  "58D0FB3206B6F859"
+  "58D0FB3206B6F859" "60C4CE4888FF4621"
  }
  Configurations {
   GameProjectConfig PC {
-   WidgetManagerSettings WidgetManagerSettings "{73A84B209C112030}" {
+   WidgetManagerSettings WidgetManagerSettings "{AC4BE58770485E02}" {
     StringTables {
      StringTableDefinition "{73A84B209C112031}" {
       StringTableSource "{73A84B209C112007}Language/ACE_Inventory_localization.st"
       Languages {
+       LanguageDefinition "{1D8EA7D06A591B4E}" {
+        Code "cs_cz"
+        StringTableRuntime "{DF0EC1633540D0C2}Language/ACE_Inventory_localization.cs_cz.conf"
+       }
+       LanguageDefinition "{014099D209835D39}" {
+        Code "de_de"
+        StringTableRuntime "{2403E62C584629B1}Language/ACE_Inventory_localization.de_de.conf"
+       }
        LanguageDefinition "{73A84B209C112032}" {
         Code "en_us"
         StringTableRuntime "{73A84B209C112008}Language/ACE_Inventory_localization.en_us.conf"
+       }
+       LanguageDefinition "{0C48E6861671B9CF}" {
+        Code "es_es"
+        StringTableRuntime "{E865304E60FDA1BD}Language/ACE_Inventory_localization.es_es.conf"
+       }
+       LanguageDefinition "{29B5E3E217BDA35B}" {
+        Code "fr_fr"
+        StringTableRuntime "{05049318290AAA31}Language/ACE_Inventory_localization.fr_fr.conf"
+       }
+       LanguageDefinition "{120450876A18C09A}" {
+        Code "it_it"
+        StringTableRuntime "{9F3FB5385B62D799}Language/ACE_Inventory_localization.it_it.conf"
+       }
+       LanguageDefinition "{EF03A2351BA29D0F}" {
+        Code "ja_jp"
+        StringTableRuntime "{A812748CD8A3DC88}Language/ACE_Inventory_localization.ja_jp.conf"
+       }
+       LanguageDefinition "{9F066D77501A7132}" {
+        Code "ko_kr"
+        StringTableRuntime "{4304799E42D8FEF9}Language/ACE_Inventory_localization.ko_kr.conf"
+       }
+       LanguageDefinition "{A559C188BD78354F}" {
+        Code "pl_pl"
+        StringTableRuntime "{257A059F142EC2CC}Language/ACE_Inventory_localization.pl_pl.conf"
+       }
+       LanguageDefinition "{7A685336E9B145EF}" {
+        Code "pt_br"
+        StringTableRuntime "{7FBA3202E0ACE46C}Language/ACE_Inventory_localization.pt_br.conf"
+       }
+       LanguageDefinition "{4FFF1CF20A549DEC}" {
+        Code "ru_ru"
+        StringTableRuntime "{2F12F6858F3A3119}Language/ACE_Inventory_localization.ru_ru.conf"
+       }
+       LanguageDefinition "{34A23B2131A038B1}" {
+        Code "uk_ua"
+        StringTableRuntime "{01E185127E9511FE}Language/ACE_Inventory_localization.uk_ua.conf"
+       }
+       LanguageDefinition "{9B823E47D3BE5B88}" {
+        Code "zh_cn"
+        StringTableRuntime "{3CE25D69D983F914}Language/ACE_Inventory_localization.zh_cn.conf"
        }
       }
      }

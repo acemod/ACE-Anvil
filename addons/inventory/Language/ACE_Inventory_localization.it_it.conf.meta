@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{9F3FB5385B62D799}Language/ACE_Inventory_localization.it_it.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}

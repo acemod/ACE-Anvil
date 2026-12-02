@@ -70,7 +70,7 @@ modded class SCR_InventoryMenuUI
 		if (!m_pNavigationBar)
 			return;
 
-		m_pNavigationBar.ACE_Inventory_UpdateHints(m_bACE_Inventory_InputReady && !m_bIsUsingGamepad);
+		m_pNavigationBar.ACE_Inventory_UpdateHints(m_bACE_Inventory_InputReady);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -294,22 +294,19 @@ modded class SCR_InventoryMenuUI
 	//------------------------------------------------------------------------------------------------
 	protected void ACE_Inventory_CaptureQuantity()
 	{
-		if (!GetGame().GetInputManager().IsUsingMouseAndKeyboard())
-			return;
-
 		int priority;
 		int quantity;
-		if (GetGame().GetInputManager().GetActionValue("ACE_Inventory_ModifierLarge") > 0)
+		if (GetGame().GetInputManager().GetActionValue("ACE_Inventory_ModifierLarge") >= ACE_Inventory_Settings.MODIFIER_THRESHOLD)
 		{
 			priority = 3;
 			quantity = ACE_Inventory_Settings.LARGE_BATCH_SIZE;
 		}
-		else if (GetGame().GetInputManager().GetActionValue("ACE_Inventory_ModifierAll") > 0)
+		else if (GetGame().GetInputManager().GetActionValue("ACE_Inventory_ModifierAll") >= ACE_Inventory_Settings.MODIFIER_THRESHOLD)
 		{
 			priority = 2;
 			quantity = ACE_Inventory_Settings.ALL_ITEMS;
 		}
-		else if (GetGame().GetInputManager().GetActionValue("ACE_Inventory_ModifierSmall") > 0)
+		else if (GetGame().GetInputManager().GetActionValue("ACE_Inventory_ModifierSmall") >= ACE_Inventory_Settings.MODIFIER_THRESHOLD)
 		{
 			priority = 1;
 			quantity = ACE_Inventory_Settings.SMALL_BATCH_SIZE;
@@ -390,7 +387,9 @@ modded class SCR_InventoryMenuUI
 	//------------------------------------------------------------------------------------------------
 	override void OnAction(SCR_InputButtonComponent comp, string action, SCR_InventoryStorageBaseUI pParentStorage = null, int traverseStorageIndex = -1)
 	{
-		if (m_bACE_Inventory_InputReady && (action == "Inventory_Move" || action == "Inventory_Drop") && !m_DraggedSlot)
+		// With an item selected (gamepad select-then-place) or in storage switch mode, vanilla Move places that item at the focus.
+		bool placing = action == "Inventory_Move" && (m_pSelectedSlotUI || m_bStorageSwitchMode);
+		if (m_bACE_Inventory_InputReady && (action == "Inventory_Move" || action == "Inventory_Drop") && !m_DraggedSlot && !placing)
 		{
 			m_bACE_Inventory_NativeMoveQueued = true;
 			m_sACE_Inventory_NativeMoveAction = action;

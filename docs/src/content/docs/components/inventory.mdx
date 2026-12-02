@@ -2,7 +2,7 @@
 title: ACE Inventory
 ---
 
-Experimental PC-only MVP candidate for **modifier + Move batch transfers**,
+Experimental MVP candidate for PC and consoles, with **modifier + Move batch transfers**,
 with configurable small and large batches (default **5 and 10**) and **All that fit**.
 It is not included in ACE All in One and is not production-ready.
 
@@ -39,6 +39,11 @@ They inherit vanilla's availability rules rather than adding separate checks.
 The hint keys have vanilla hold indicators: keep the quantity key(s) held while
 using Move. There is no minimum hold delay.
 Right-side modifier keys do not select a batch with the default bindings.
+
+**Controller:** hold **LT** (×5), **LT + RT** (×10) or **RT** (Max) and press the
+vanilla quick transfer button (normally **X**). Triggers must be pressed at
+least halfway. When an item is already selected for a select-then-place move,
+Move places it as vanilla does and no batch runs.
 The quantity is captured when Move fires, so releasing modifiers does
 not change a pending batch. Incoming small/large quick transfers use compatible player deposit storages,
 regardless of which player container is displayed. Incoming **All** transfers
@@ -105,8 +110,8 @@ existing destination choice: if an ordinary single-item move targets a hybrid
 vehicle's trunk, batch moves do likewise rather than automatically preferring
 an arsenal refund.
 
-ACE Inventory does **not** implement equipping, weapon attachments, controller
-bindings, batch dragging, or an in-game batch-size preferences UI.
+ACE Inventory does **not** implement equipping, weapon attachments,
+batch dragging, or an in-game batch-size preferences UI.
 
 ## Rebinding quantity modifiers
 

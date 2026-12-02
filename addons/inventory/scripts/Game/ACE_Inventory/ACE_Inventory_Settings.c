@@ -5,6 +5,8 @@ class ACE_Inventory_Settings
 	static const int LARGE_BATCH_SIZE = 10;
 	static const int ALL_ARSENAL_LIMIT = 100;
 	static const int ALL_ITEMS = -1;
+	// Analogue triggers must be pressed at least this far to select a quantity.
+	static const float MODIFIER_THRESHOLD = 0.5;
 
 	static bool IsValidConfiguration()
 	{

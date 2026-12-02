@@ -9,7 +9,8 @@ It is not included in ACE All in One and is not production-ready.
 ## Loading
 
 1. In Arma Reforger Tools, scan the repository's `addons` directory for projects.
-2. Open `ACE Inventory` (`addons/inventory/addon.gproj`).
+2. Open `ACE Inventory` (`addons/inventory/addon.gproj`). It requires ACE Core,
+   which provides the shared ACE keybinding category.
 3. ACE Magazine Repack is optional. Load it separately if magazine repacking is
    desired; ACE Inventory does not require it.
 4. Compile Game scripts in Script Editor. Resolve compilation errors before testing.
@@ -28,9 +29,10 @@ Hold **left Shift without left Ctrl** for **All**. Left Ctrl + left Shift takes
 precedence and selects the large batch, not All.
 Move uses the player's existing bindings (normally **X or right-click**), including
 custom rebindings; ACE Inventory does not add fixed mouse/X shortcuts.
-The lower-left navigation bar shows **Ctrl / Move 5**, **Ctrl + Shift / Move 10**
-and **Shift / Move All**, alongside the vanilla Move hint showing its current
-bindings. Numeric labels use the configured batch sizes. These are informational
+The lower-left navigation bar shows **Ctrl / ×5**, **Ctrl + Shift / ×10**
+and **Shift / Max**, alongside the vanilla Move hint showing its current
+bindings. The labels have no verb because they sit beside whichever transfer
+hint vanilla shows. Numeric labels use the configured batch sizes. These are informational
 modifier hints: pressing a modifier alone does not move anything. They remain
 visible when vanilla shows its Requisition, Return, Pickup, Drop or Move hint.
 They inherit vanilla's availability rules rather than adding separate checks.
@@ -108,8 +110,9 @@ bindings, batch dragging, or an in-game batch-size preferences UI.
 
 ## Rebinding quantity modifiers
 
-Open **Settings → Controls → ACE Inventory**. The **Small batch**, **Large batch**
-and **All items** entries change the held key or key combination for each quantity.
+Open **Settings → Controls → ACE** and find the **Inventory** section. The
+**Modifier ×5**, **Modifier ×10** and **Modifier Max** entries change the held key
+or key combination for each quantity. The entry names state the default sizes.
 These are continuous modifier bindings, not independent transfer shortcuts.
 Keep the chosen key(s) held while using the existing vanilla Move binding.
 Changing a quantity binding does not change Move or the configured batch size.
@@ -134,7 +137,10 @@ static const int ALL_ARSENAL_LIMIT = 100;
 ```
 
 Use positive integers. Ctrl selects the small value; Ctrl + Shift selects the
-large value. Both sizes apply to normal transfers, ground pickup/drop and arsenal
+large value. Navigation hints follow these values automatically, but the
+Controls entry names (`ACE_Inventory-Keybind_ModifierSmall`/`Large` in the string
+table) state 5 and 10, so update them when changing the defaults.
+Both sizes apply to normal transfers, ground pickup/drop and arsenal
 acquisition/returns. Availability/capacity still
 limits actual completion. The configuration is checked before enabling batch shortcuts. Invalid sizes
 or a nonpositive All ceiling disable batching with an explicit error, not a silent

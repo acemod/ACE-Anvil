@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{A812748CD8A3DC88}Language/ACE_Inventory_localization.ja_jp.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}

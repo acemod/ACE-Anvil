@@ -1,0 +1,9 @@
+MetaFileClass {
+ Name "{2F12F6858F3A3119}Language/ACE_Inventory_localization.ru_ru.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,5 +1,6 @@
 class ACE_Inventory_Settings
 {
+	// Keybind names (ACE_Inventory-Keybind_Modifier*) state these sizes; update them together.
 	static const int SMALL_BATCH_SIZE = 5;
 	static const int LARGE_BATCH_SIZE = 10;
 	static const int ALL_ARSENAL_LIMIT = 100;

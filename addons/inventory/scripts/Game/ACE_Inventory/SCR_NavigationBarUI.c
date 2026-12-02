@@ -16,10 +16,10 @@ modded class SCR_NavigationBarUI
 			return;
 
 		ACE_Inventory_AddHint("ACE_Inventory_Small", "ACE_Inventory_ModifierSmall",
-			string.Format("Move %1", ACE_Inventory_Settings.SMALL_BATCH_SIZE), 1);
+			string.Format("×%1", ACE_Inventory_Settings.SMALL_BATCH_SIZE), 1);
 		ACE_Inventory_AddHint("ACE_Inventory_Large", "ACE_Inventory_ModifierLarge",
-			string.Format("Move %1", ACE_Inventory_Settings.LARGE_BATCH_SIZE), 2);
-		ACE_Inventory_AddHint("ACE_Inventory_All", "ACE_Inventory_ModifierAll", "Move All", 1);
+			string.Format("×%1", ACE_Inventory_Settings.LARGE_BATCH_SIZE), 2);
+		ACE_Inventory_AddHint("ACE_Inventory_All", "ACE_Inventory_ModifierAll", "#ACE_Inventory-Hint_Max", 1);
 	}
 
 	//------------------------------------------------------------------------------------------------

@@ -41,6 +41,8 @@ GenericEntity : "{8D7E4D2E88A3040C}Prefabs/Items/Core/ACE_Wirecutters_Base.et" {
      PreviewRenderAttributes "{62F35B41089C2A0A}" {
       CameraPreset Top
       CameraOrbitAngles 0 0 45
+      CameraDistanceToItem 0.7
+      CameraOffset 0.03 -0.03 0
      }
      CharacterModifierAttributes "{62F35B41347CC711}" {
       StanceLimits 0.1 1

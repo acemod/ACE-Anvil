@@ -1,7 +1,7 @@
 //------------------------------------------------------------------------------------------------
 modded class SCR_PlayerController : PlayerController
 {
-	protected static const float ACE_MAX_DELETED_DISTANCE_M = 5; // Maximum distance for deletion requests to be granted
+	protected static const float ACE_MAX_DELETED_DISTANCE_M = 15; // Maximum distance for deletion requests to be granted
 	
 	//------------------------------------------------------------------------------------------------
 	//! Request deletion of unreplicated entity from all machines

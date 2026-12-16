@@ -10,13 +10,13 @@ BaseSource {
    Model "{7297BDBDE223627F}Assets/Characters/Animation/AnimTestChar_USSR_01.xob"
   }
   AnimSrcWorkspacePreviewModel "{6A6D671D411B8ABA}" {
-   Model "{EC9DD5D7E83DF8E9}Assets/Items/Equipment/Wirecutters/ACE_Wirecutters/Wirecutters.xob"
+   Model "{D250E162067484ED}Assets/Items/Equipment/Wirecutters/ACE_Boltcutter/ACE_Boltcutter.xob"
   }
  }
  ChildPreviewModels {
   AnimSrcWorkspaceChildPreviewModel "{6A6D671E7FC0FCB6}" {
    Enabled Visible
-   Model "{EC9DD5D7E83DF8E9}Assets/Items/Equipment/Wirecutters/ACE_Wirecutters/Wirecutters.xob"
+   Model "{D250E162067484ED}Assets/Items/Equipment/Wirecutters/ACE_Boltcutter/ACE_Boltcutter.xob"
    Bone "LeftHandProp"
    Parent "{6A6D671E4B0C0CF1}"
   }

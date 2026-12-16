@@ -279,9 +279,9 @@ Summary of settings that can be modified in the server config:
 | `m_fMeanArterialPressureHighKPA` | Type: `float`<br />Range: 0 to ∞<br />Default: `29.5` | A mean arterial pressure above this will trigger a transition to this state [kPa] |
 | `m_fMaxHeartForMeanArterialPressureLowBPM` | Type: `float`<br />Range: 0 to ∞<br />Default: `80.0` | Maximum heart rate for trigger due to low mean arterial pressure [bpm] |
 | `m_eBloodState` | Type: `int`**<br />Range: 0 to ∞<br />Default: `CLASS_2_HEMORRHAGE` | Blood volume at this level will trigger a transition to this state |
-| `m_fSpO2` | Type: `float`**<br />Range: 0 to 100<br />Default: `85.0` | A SpO2 value below this will trigger a transition to this state |
+| `m_fSpO2` | Type: `float`<br />Range: 0 to 100<br />Default: `85.0` | A SpO2 value below this will trigger a transition to this state |
 
-\*\*\*\* Note that blood states have to be provided as integers in the config: `0` (`NORMAL`), `1` (`CLASS_1_HEMORRHAGE`), `2` (`FATAL`), `3` (`CLASS_2_HEMORRHAGE`), `4` (`CLASS_3_HEMORRHAGE`) or `5` (`CLASS_4_HEMORRHAGE`).<br />
+\*\* Note that blood states have to be provided as integers in the config: `0` (`NORMAL`), `1` (`CLASS_1_HEMORRHAGE`), `2` (`FATAL`), `3` (`CLASS_2_HEMORRHAGE`), `4` (`CLASS_3_HEMORRHAGE`) or `5` (`CLASS_4_HEMORRHAGE`).<br />
 
 #### `m_CriticalThresholds`
 

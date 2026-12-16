@@ -1,6 +1,6 @@
 AnimSrcGraphFile {
  Sheets {
-  AnimSrcGraphSheet Wirecutters {
+  AnimSrcGraphSheet Boltcutters {
    Nodes {
     AnimSrcNodeGroupSelect "Group Select 30415" {
      EditorPos 28.371 10.564

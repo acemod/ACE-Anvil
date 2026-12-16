@@ -1,9 +1,9 @@
 MetaFileClass {
- Name "{0EB8AF17823CC77E}Assets/Items/Equipment/Wirecutters/ACE_Wirecutters/Workspace/p_cro_wirecutters_cut_loop.anm"
+ Name "{DF61D80A113B4F9C}Assets/Items/Equipment/Wirecutters/ACE_Boltcutters/Workspace/i_cro_boltcutters_cut_out.anm"
  Configurations {
   TXAResourceClass PC {
-   SourcePath "Character_AnimationRig_Wirecutters_v2.blend"
-   SourceProfile "ACE_UpperbodyADD_LArmABS_LHandABS"
+   SourcePath "Character_AnimationRig_Boltcutters.blend"
+   SourceProfile "ACE_Boltcutter"
   }
   TXAResourceClass XBOX_ONE : PC {
   }

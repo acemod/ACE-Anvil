@@ -2195,6 +2195,6 @@ $animation "" {
  }
  $custProps {
   #custProp "profile" "ACE_UpperbodyADD_LArmABS_LHandABS"
-  #custProp "sourceFile" "Character_AnimationRig_Wirecutters_v2.blend"
+  #custProp "sourceFile" "Character_AnimationRig_Boltcutters.blend"
  }
 }

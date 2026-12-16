@@ -1,5 +1,5 @@
 AnimSrcGraph {
- AnimSetTemplate "{AFFB2D26AE6226C5}Assets/Items/Equipment/Wirecutters/ACE_Wirecutters/Workspace/Wirecutters.ast"
+ AnimSetTemplate "{AFFB2D26AE6226C5}Assets/Items/Equipment/Wirecutters/ACE_Boltcutters/Workspace/Boltcutters.ast"
  ControlTemplate AnimSrcGCT "{6A6D671D411DB0BA}" {
   Variables {
    AnimSrcGCTVarInt Stance {
@@ -14,7 +14,7 @@ AnimSrcGraph {
  Debug AnimSrcGD "{6A6D671D411DB0A7}" {
  }
  GraphFilesResourceNames {
-  "{9207559C07049B06}Assets/Items/Equipment/Wirecutters/ACE_Wirecutters/Workspace/Wirecutters.agf"
+  "{9207559C07049B06}Assets/Items/Equipment/Wirecutters/ACE_Boltcutters/Workspace/Boltcutters.agf"
  }
  DefaultRunNode "MasterControl"
 }

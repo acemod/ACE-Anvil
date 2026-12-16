@@ -454,7 +454,7 @@ Summary of settings that can be modified in the server config:
 | `m_fTensionPneumothoraxStrokeVolumeScale` | Type: `float`<br />Range: 0 to 1<br />Default: `0.455` | Stroke volume gets multiplied by this scale during tension pneumothorax. |
 | `m_fDefaultRespiratoryRateBPM`        | Type: `float`<br />Range: 0 to ∞<br />Default: `14.573` | Default respiratory rate [breaths per minute] |
 | `m_fMaxRespiratoryRateBPM`            | Type: `float`<br />Range: 0 to ∞<br />Default: `40.0` | Maximum respiratory rate [breaths per minute] |
-| `m_fCPRPassiveVentilationRateBPM`     | Type: `float`<br />Range: 0 to ∞<br />Default: `0.3` | Passive ventilation rate during CPR [breaths per minute] |
+| `m_fCPRPassiveVentilationRateBPM`     | Type: `float`<br />Range: 0 to ∞<br />Default: `0.5` | Passive ventilation rate during CPR [breaths per minute] |
 | `m_fDefaultOxygenConsumptionMMOLPS`   | Type: `float`<br />Range: 0 to ∞<br />Default: `0.208` | Oxygen consumption at default SpO2 [mmol/s]. |
 | `m_fHypoxicOxygenConsumptionMMOLPS`   | Type: `float`<br />Range: 0 to ∞<br />Default: `0.013` | Oxygen consumption at hypoxic SpO2 [mmol/s]. |
 | `m_fDefaultRER`                       | Type: `float`<br />Range: 0 to ∞<br />Default: `0.8` | Respiratory exchange ratio at default SpO2. |
@@ -482,7 +482,7 @@ Template for the `missionHeader` in a server config:
             "m_fTensionPneumothoraxStrokeVolumeScale": 0.455,
             "m_fDefaultRespiratoryRateBPM": 14.573,
             "m_fMaxRespiratoryRateBPM": 40.0,
-            "m_fCPRPassiveVentilationRateBPM": 0.3,
+            "m_fCPRPassiveVentilationRateBPM": 0.5,
             "m_fDefaultOxygenConsumptionMMOLPS": 0.208,
             "m_fHypoxicOxygenConsumptionMMOLPS": 0.013,
             "m_fDefaultRER": 0.8,

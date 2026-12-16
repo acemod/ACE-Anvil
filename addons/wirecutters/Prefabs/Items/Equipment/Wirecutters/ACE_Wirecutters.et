@@ -1,6 +1,22 @@
 GenericEntity : "{8D7E4D2E88A3040C}Prefabs/Items/Core/ACE_Wirecutters_Base.et" {
  ID "62F35B4168194668"
  components {
+  ACE_ActionsHelperEntityComponent "{6A6B7286D1C58CC1}" {
+   m_Configs {
+    ACE_ActionsHelperEntityConfig "{6A6B7286D6918DC2}" {
+     m_bAdjustToBounds 1
+    }
+    ACE_ActionsHelperEntityConfig "{6A6B7286F3CC0597}" {
+     m_bAdjustToBounds 1
+    }
+    ACE_ActionsHelperEntityConfig "{6A6B7286F43998DE}" {
+     m_bAdjustToBounds 1
+    }
+    ACE_ActionsHelperEntityConfig "{6A6C23EA447E9FCA}" {
+     m_bAdjustToBounds 1
+    }
+   }
+  }
   InventoryItemComponent "{5222EB4D0C73006B}" {
    Attributes SCR_ItemAttributeCollection "{5222EB4D0A2B466B}" {
     ItemDisplayName SCR_InventoryUIInfo "{5222EB4D07D865FA}" {

@@ -69,30 +69,28 @@ Summary of settings that can be modified in the server config:
 
 | Field                                 | Value                | Description                                        |
 | ------------------------------------- | -------------------- | -------------------------------------------------- |
-| `m_fDefaultResilienceRegenScale`      | Type: `float`**<br />Range: 0 to ∞<br />Default: `0.3` | Default resilience regeneration scale. The default regeneration rate (5 HP/s) will be multiplied by this factor. |
-| `m_fResilienceDamageScale`            | Type: `float`**<br />Range: 0 to ∞<br />Default: `1.0` | Resilience damage scale. All incoming damage to the resilience hitzone will be multiplied by this factor. Lower values make characters less likely to fall unconscious. |
-| `m_fMinHealthScaledForEpinephrine`    | Type: `float`**<br />Range: 0 to 1<br />Default: `0.33` | Can only apply epinephrine when patient has at least this health (ignored in advanced medication). |
-| `m_bPlayerCannotDie`                  | Type: `bool`*<br />Default: `false` | Whether players can never die |
+| `m_fDefaultResilienceRegenScale`      | Type: `float`<br />Range: 0 to ∞<br />Default: `0.3` | Default resilience regeneration scale. The default regeneration rate (5 HP/s) will be multiplied by this factor. |
+| `m_fResilienceDamageScale`            | Type: `float`<br />Range: 0 to ∞<br />Default: `1.0` | Resilience damage scale. All incoming damage to the resilience hitzone will be multiplied by this factor. Lower values make characters less likely to fall unconscious. |
+| `m_fMinHealthScaledForEpinephrine`    | Type: `float`<br />Range: 0 to 1<br />Default: `0.33` | Can only apply epinephrine when patient has at least this health (ignored in advanced medication). |
+| `m_bPlayerCannotDie`                  | Type: `bool`<br />Default: `false` | Whether players can never die |
 | `m_bLitterEnabled`                    | Type: `bool`<br />Default: `true` | Whether treatments should produce litter. |
 | `m_fLitterCleanUpTime`                | Type: `float`<br />Default: `600.0` | After how many seconds litter should be deleted. |
-| `m_bBleedOutForPlayersEnabled`        | Type: `bool`*<br />Default: `true` | Whether players can bleed out |
-| `m_fBleedingRateScale`                | Type: `float`**<br />Default: `1.0` | Character bleeding rate multiplier |
-| `m_fMaxTotalBleedingRate`             | Type: `float`**<br />Default: `-1.0` | Maximum possibe bleeding rate in ml/s (Negative value means unlimited) |
-| `m_fBloodRegenScale`                  | Type: `float`**<br />Default: `1.0` | Character blood regeneration rate multiplier |
-| `m_fMedicalKitMaxHealScaled`          | Type: `float`**<br />Range: 0 to 1<br />Default: `1.0` | Maximum scaled health (from 0 to 1) that a medical kit can heal to outside of medical facilities. |
-| `m_fMedicalKitHealingPerExecution`    | Type: `float`**<br />Range: 0 to ∞<br />Default: `10.0` | Amount of health that is restored each execution of the medical kit outside of medical facilities. |
-| `m_ePainScreenEffectType`             | Type: `int`***<br />Default: `WHITE_FLASH`<br />Options:<br />`0` (`NONE`)<br />`1` (`WHITE_FLASH`)<br />`2` (`GREY_FLASH`)<br />`3` (`CHROMATIC_ABERRATION`)<br />`4` (`RADIAL_BLUR`) | What kind of pain screen effect is used |
-| `m_fSecondChanceResilienceRegenScale` | Type: `float`**<br />Range: 0 to ∞<br />Default: `0.0` | Resilience regeneration scale when second chance was triggered. The default regeneration rate will be multiplied by this factor. |
-| `m_fDefaultSecondChance`              | Type: `float`**<br />Range: 0 to 1<br />Default: `1.0` | Default probability for second chance for killing blows |
-| `m_fSecondChanceOnHead`               | Type: `float`**<br />Range: 0 to 1<br />Default: `0.0` | Probability for second chance for killing blows to the head |
-| `m_fSecondChanceOnChest`              | Type: `float`**<br />Range: 0 to 1<br />Default: `1.0` | Probability for second chance for killing blows to the chest |
-| `m_fSecondChanceOnAbdomen`            | Type: `float`**<br />Range: 0 to 1<br />Default: `1.0` | Probability for second chance for killing blows to the abdomen |
-| `m_bSecondChanceForFallDamageEnabled` | Type: `bool`*<br />Default: `false` | Whether second chance can be triggered when falling from great heights |
-| `m_bSecondChanceForAIEnabled`         | Type: `bool`*<br />Default: `false` | Whether AI can have second chance |
+| `m_bBleedOutForPlayersEnabled`        | Type: `bool`<br />Default: `true` | Whether players can bleed out |
+| `m_fBleedingRateScale`                | Type: `float`<br />Default: `1.0` | Character bleeding rate multiplier |
+| `m_fMaxTotalBleedingRate`             | Type: `float`<br />Default: `-1.0` | Maximum possibe bleeding rate in ml/s (Negative value means unlimited) |
+| `m_fBloodRegenScale`                  | Type: `float`<br />Default: `1.0` | Character blood regeneration rate multiplier |
+| `m_fMedicalKitMaxHealScaled`          | Type: `float`<br />Range: 0 to 1<br />Default: `1.0` | Maximum scaled health (from 0 to 1) that a medical kit can heal to outside of medical facilities. |
+| `m_fMedicalKitHealingPerExecution`    | Type: `float`<br />Range: 0 to ∞<br />Default: `10.0` | Amount of health that is restored each execution of the medical kit outside of medical facilities. |
+| `m_ePainScreenEffectType`             | Type: `int`*<br />Default: `1`<br />Options:<br />`0` (`NONE`)<br />`1` (`WHITE_FLASH`)<br />`2` (`GREY_FLASH`)<br />`3` (`CHROMATIC_ABERRATION`)<br />`4` (`RADIAL_BLUR`) | What kind of pain screen effect is used |
+| `m_fSecondChanceResilienceRegenScale` | Type: `float`<br />Range: 0 to ∞<br />Default: `0.0` | Resilience regeneration scale when second chance was triggered. The default regeneration rate will be multiplied by this factor. |
+| `m_fDefaultSecondChance`              | Type: `float`<br />Range: 0 to 1<br />Default: `1.0` | Default probability for second chance for killing blows |
+| `m_fSecondChanceOnHead`               | Type: `float`<br />Range: 0 to 1<br />Default: `0.0` | Probability for second chance for killing blows to the head |
+| `m_fSecondChanceOnChest`              | Type: `float`<br />Range: 0 to 1<br />Default: `1.0` | Probability for second chance for killing blows to the chest |
+| `m_fSecondChanceOnAbdomen`            | Type: `float`<br />Range: 0 to 1<br />Default: `1.0` | Probability for second chance for killing blows to the abdomen |
+| `m_bSecondChanceForFallDamageEnabled` | Type: `bool`<br />Default: `false` | Whether second chance can be triggered when falling from great heights |
+| `m_bSecondChanceForAIEnabled`         | Type: `bool`<br />Default: `false` | Whether AI can have second chance |
 
-\* `bool` has to be provided as integer in the config: `1` (`true`) or `0` (`false`).<br />
-\*\* `float` need a decimal point to get properly read.<br />
-\*\*\* Note that enums have to be provided as integers.<br />
+\* Note that enums have to be provided as integers.<br />
 
 <br />
 
@@ -104,10 +102,10 @@ Template for the `missionHeader` in a server config:
             "m_fDefaultResilienceRegenScale": 0.3,
             "m_fResilienceDamageScale": 1.0,
             "m_fMinHealthScaledForEpinephrine": 0.33,
-            "m_bPlayerCannotDie": 0,
+            "m_bPlayerCannotDie": false,
             "m_bLitterEnabled": true,
             "m_fLitterCleanUpTime": 600.0,
-            "m_bBleedOutForPlayersEnabled": 1,
+            "m_bBleedOutForPlayersEnabled": true,
             "m_fBleedingRateScale": 1.0,
             "m_fMaxTotalBleedingRate": -1.0,
             "m_fBloodRegenScale": 1.0,
@@ -119,8 +117,8 @@ Template for the `missionHeader` in a server config:
             "m_fSecondChanceOnHead": 0.0,
             "m_fSecondChanceOnChest": 1.0,
             "m_fSecondChanceOnAbdomen": 1.0,
-            "m_bSecondChanceForFallDamageEnabled": 0,
-            "m_bSecondChanceForAIEnabled": 0
+            "m_bSecondChanceForFallDamageEnabled": false,
+            "m_bSecondChanceForAIEnabled": false
         }
     }
 }
@@ -154,8 +152,8 @@ Summary of settings that can be modified in the server config:
 
 | Field                                 | Value                | Description                                        |
 | ------------------------------------- | -------------------- | -------------------------------------------------- |
-| `m_bOrganHitZonesEnabled`             | Type: `bool`*<br />Default: `true` | Whether organ hit zones should be enabled |
-| `m_fSecondChanceOnHeart`              | Type: `float`**<br />Range: 0 to 1<br />Default: `0.0` | Probability for second chance for killing blows to the heart |
+| `m_bOrganHitZonesEnabled`             | Type: `bool`<br />Default: `true` | Whether organ hit zones should be enabled |
+| `m_fSecondChanceOnHeart`              | Type: `float`<br />Range: 0 to 1<br />Default: `0.0` | Probability for second chance for killing blows to the heart |
 | `m_bInstantUnconOnMassiveBleeding`    | Type: `bool`<br />Default: `true` | Whether neck or femoral bleeding instantly cause unconsciousness. |
 
 <br />
@@ -165,7 +163,7 @@ Template for the `missionHeader` in a server config:
 "missionHeader": {
     "m_ACE_Settings": {
         "m_ACE_Medical_Hitzones": {
-            "m_bOrganHitZonesEnabled": 1,
+            "m_bOrganHitZonesEnabled": true,
             "m_fSecondChanceOnHeart": 0.0,
             "m_bInstantUnconOnMassiveBleeding": true
         }
@@ -252,66 +250,69 @@ Summary of settings that can be modified in the server config:
 
 | Field                                 | Value                | Description                                        |
 | ------------------------------------- | -------------------- | -------------------------------------------------- |
-| `m_fDefaultHeartRateBPM`              | Type: `float`**<br />Range: 0 to ∞<br />Default: `80.0` | Default heart rate [bpm] |
-| `m_fDefaultStrokeVolumeML`            | Type: `float`**<br />Range: 0 to ∞<br />Default: `95.0` | Default stroke volume [ml] |
-| `m_fDefaultMeanArterialPressureKPA`   | Type: `float`**<br />Range: 0 to ∞<br />Default: `12.443` | Default mean arterial pressure [kPa] |
-| `m_fDefaultPulsePressureKPA`          | Type: `float`**<br />Range: 0 to ∞<br />Default: `5.3329` | Default pulse pressure [kPa] |
+| `m_fDefaultHeartRateBPM`              | Type: `float`<br />Range: 0 to ∞<br />Default: `80.0` | Default heart rate [bpm] |
+| `m_fDefaultStrokeVolumeML`            | Type: `float`<br />Range: 0 to ∞<br />Default: `95.0` | Default stroke volume [ml] |
+| `m_fDefaultMeanArterialPressureKPA`   | Type: `float`<br />Range: 0 to ∞<br />Default: `12.443` | Default mean arterial pressure [kPa] |
+| `m_fDefaultPulsePressureKPA`          | Type: `float`<br />Range: 0 to ∞<br />Default: `5.3329` | Default pulse pressure [kPa] |
 | `m_UnstableThresholds`                | Type: `object` | Thresholds that lead to unstable vital state |
 | `m_CriticalThresholds`                | Type: `object` | Thresholds that lead to critical vital state |
 | `m_CardiacArrestThresholds`           | Type: `object` | Thresholds that lead to cardiac arrest state |
 | `m_CardiacArrestDamageEffect`         | Type: `object` | Damage effects caused by cardiac arrest |
-| `m_bCardiacArrestForAIEnabled`        | Type: `bool`*<br />Default: `false` | AI will die instead of entering cardiac arrest if false |
-| `m_fCPRStrokeVolumeScale`             | Type: `float`**<br />Range: 0 to 1<br />Default: `0.23` | Stroke volume gets multiplied by this scale during CPR. |
-| `m_fCPRSuccessCheckTimeoutS`          | Type: `float`**<br />Range: 0 to ∞<br />Default: `22.0` | Default delay between check for successful CPR [s] |
-| `m_fCPRSuccessChanceMin`              | Type: `float`**<br />Range: 0 to 1<br />Default: `0.0` | Chance for exiting cardiac arrest while performing CPR at class IV hemorrhage |
-| `m_fCPRSuccessChanceMax`              | Type: `float`**<br />Range: 0 to 1<br />Default: `0.4` | Chance for exiting cardiac arrest while performing CPR at above class II hemorrhage |
-| `m_fAmmoniumCarbonateSuccessChanceMin` | Type: `float`**<br />Range: 0 to 1<br />Default: `0.2` | Chance for waking up from ammonium carbonate when resilience recovery scale is close to 0 |
-| `m_fAmmoniumCarbonateSuccessChanceMax` | Type: `float`**<br />Range: 0 to 1<br />Default: `1.0` | Chance for waking up from ammonium carbonate when resilience recovery scale is at `m_fMaxRevivalResilienceRecoveryScale` or above |
-| `m_fMaxRevivalResilienceRecoveryScale` | Type: `float`**<br />Range: 0 to ∞<br />Default: `0.2` | Maximum resilience recovery scale applied after getting revived. This scale gets multiplied by the scaled health of the brain and will be removed once the patient becomes conscious |
-| `m_fCardiacArrestMaxTotalBleedingRate` | Type: `float`**<br />Range: 0 to ∞<br />Default: `20.0` | Maximum total bleeding rate at cardiac arrest due to gravity  [ml/s] |
+| `m_bCardiacArrestForAIEnabled`        | Type: `bool`<br />Default: `false` | AI will die instead of entering cardiac arrest if false |
+| `m_fCPRStrokeVolumeScale`             | Type: `float`<br />Range: 0 to 1<br />Default: `0.23` | Stroke volume gets multiplied by this scale during CPR. |
+| `m_fCPRSuccessCheckTimeoutS`          | Type: `float`<br />Range: 0 to ∞<br />Default: `22.0` | Default delay between check for successful CPR [s] |
+| `m_fCPRSuccessChanceMin`              | Type: `float`<br />Range: 0 to 1<br />Default: `0.0` | Chance for exiting cardiac arrest while performing CPR at class IV hemorrhage |
+| `m_fCPRSuccessChanceMax`              | Type: `float`<br />Range: 0 to 1<br />Default: `0.4` | Chance for exiting cardiac arrest while performing CPR at above class II hemorrhage |
+| `m_fAmmoniumCarbonateSuccessChanceMin` | Type: `float`<br />Range: 0 to 1<br />Default: `0.2` | Chance for waking up from ammonium carbonate when resilience recovery scale is close to 0 |
+| `m_fAmmoniumCarbonateSuccessChanceMax` | Type: `float`<br />Range: 0 to 1<br />Default: `1.0` | Chance for waking up from ammonium carbonate when resilience recovery scale is at `m_fMaxRevivalResilienceRecoveryScale` or above |
+| `m_fMaxRevivalResilienceRecoveryScale` | Type: `float`<br />Range: 0 to ∞<br />Default: `0.2` | Maximum resilience recovery scale applied after getting revived. This scale gets multiplied by the scaled health of the brain and will be removed once the patient becomes conscious |
+| `m_fCardiacArrestMaxTotalBleedingRate` | Type: `float`<br />Range: 0 to ∞<br />Default: `20.0` | Maximum total bleeding rate at cardiac arrest due to gravity  [ml/s] |
 <br />
 
 #### `m_UnstableThresholds`
 
 | Field | Value | Description |
 | --- | --- | --- |
-| `m_fHeartRateLowBPM` | Type: `float`**<br />Range: 0 to ∞<br />Default: `40.0` | A heart rate below this will trigger a transition to this state [BPM] |
-| `m_fHeartRateHighBPM` | Type: `float`**<br />Range: 0 to ∞<br />Default: `220.0` | A heart rate above this will trigger a transition to this state [BPM] |
-| `m_fMeanArterialPressureLowKPA` | Type: `float`**<br />Range: 0 to ∞<br />Default: `7.11` | A mean arterial pressure below this will trigger a transition to this state [kPa] |
-| `m_fMeanArterialPressureHighKPA` | Type: `float`**<br />Range: 0 to ∞<br />Default: `29.5` | A mean arterial pressure above this will trigger a transition to this state [kPa] |
-| `m_fMaxHeartForMeanArterialPressureLowBPM` | Type: `float`**<br />Range: 0 to ∞<br />Default: `80.0` | Maximum heart rate for trigger due to low mean arterial pressure [bpm] |
-| `m_eBloodState` | Type: `int`****<br />Range: 0 to ∞<br />Default: `CLASS_2_HEMORRHAGE` | Blood volume at this level will trigger a transition to this state |
+| `m_fHeartRateLowBPM` | Type: `float`<br />Range: 0 to ∞<br />Default: `40.0` | A heart rate below this will trigger a transition to this state [BPM] |
+| `m_fHeartRateHighBPM` | Type: `float`<br />Range: 0 to ∞<br />Default: `220.0` | A heart rate above this will trigger a transition to this state [BPM] |
+| `m_fMeanArterialPressureLowKPA` | Type: `float`<br />Range: 0 to ∞<br />Default: `7.11` | A mean arterial pressure below this will trigger a transition to this state [kPa] |
+| `m_fMeanArterialPressureHighKPA` | Type: `float`<br />Range: 0 to ∞<br />Default: `29.5` | A mean arterial pressure above this will trigger a transition to this state [kPa] |
+| `m_fMaxHeartForMeanArterialPressureLowBPM` | Type: `float`<br />Range: 0 to ∞<br />Default: `80.0` | Maximum heart rate for trigger due to low mean arterial pressure [bpm] |
+| `m_eBloodState` | Type: `int`**<br />Range: 0 to ∞<br />Default: `CLASS_2_HEMORRHAGE` | Blood volume at this level will trigger a transition to this state |
+| `m_fSpO2` | Type: `float`<br />Range: 0 to 100<br />Default: `85.0` | A SpO2 value below this will trigger a transition to this state |
 
-\*\*\*\* Note that blood states have to be provided as integers in the config: `0` (`NORMAL`), `1` (`CLASS_1_HEMORRHAGE`), `2` (`FATAL`), `3` (`CLASS_2_HEMORRHAGE`), `4` (`CLASS_3_HEMORRHAGE`) or `5` (`CLASS_4_HEMORRHAGE`).<br />
+\*\* Note that blood states have to be provided as integers in the config: `0` (`NORMAL`), `1` (`CLASS_1_HEMORRHAGE`), `2` (`FATAL`), `3` (`CLASS_2_HEMORRHAGE`), `4` (`CLASS_3_HEMORRHAGE`) or `5` (`CLASS_4_HEMORRHAGE`).<br />
 
 #### `m_CriticalThresholds`
 
 | Field | Value | Description |
 | --- | --- | --- |
-| `m_fHeartRateLowBPM` | Type: `float`**<br />Range: 0 to ∞<br />Default: `30.0` | A heart rate below this will trigger a transition to this state [BPM] |
-| `m_fHeartRateHighBPM` | Type: `float`**<br />Range: 0 to ∞<br />Default: `220.0` | A heart rate above this will trigger a transition to this state [BPM] |
-| `m_fMeanArterialPressureLowKPA` | Type: `float`**<br />Range: 0 to ∞<br />Default: `5.21` | A mean arterial pressure below this will trigger a transition to this state [kPa] |
-| `m_fMeanArterialPressureHighKPA` | Type: `float`**<br />Range: 0 to ∞<br />Default: `29.5` | A mean arterial pressure above this will trigger a transition to this state [kPa] |
-| `m_fMaxHeartForMeanArterialPressureLowBPM` | Type: `float`**<br />Range: 0 to ∞<br />Default: `40.0` | Maximum heart rate for trigger due to low mean arterial pressure [bpm] |
-| `m_eBloodState` | Type: `int`****<br />Range: 0 to ∞<br />Default: `CLASS_3_HEMORRHAGE` | Blood volume at this level will trigger a transition to this state |
+| `m_fHeartRateLowBPM` | Type: `float`<br />Range: 0 to ∞<br />Default: `30.0` | A heart rate below this will trigger a transition to this state [BPM] |
+| `m_fHeartRateHighBPM` | Type: `float`<br />Range: 0 to ∞<br />Default: `220.0` | A heart rate above this will trigger a transition to this state [BPM] |
+| `m_fMeanArterialPressureLowKPA` | Type: `float`<br />Range: 0 to ∞<br />Default: `5.21` | A mean arterial pressure below this will trigger a transition to this state [kPa] |
+| `m_fMeanArterialPressureHighKPA` | Type: `float`<br />Range: 0 to ∞<br />Default: `29.5` | A mean arterial pressure above this will trigger a transition to this state [kPa] |
+| `m_fMaxHeartForMeanArterialPressureLowBPM` | Type: `float`<br />Range: 0 to ∞<br />Default: `40.0` | Maximum heart rate for trigger due to low mean arterial pressure [bpm] |
+| `m_eBloodState` | Type: `int`**<br />Range: 0 to ∞<br />Default: `CLASS_3_HEMORRHAGE` | Blood volume at this level will trigger a transition to this state |
+| `m_fSpO2` | Type: `float`**<br />Range: 0 to 100<br />Default: `75.0` | A SpO2 value below this will trigger a transition to this state |
 
 #### `m_CardiacArrestThresholds`
 
 | Field | Value | Description |
 | --- | --- | --- |
-| `m_fHeartRateLowBPM` | Type: `float`**<br />Range: 0 to ∞<br />Default: `20.0` | A heart rate below this will trigger a transition to this state [BPM] |
-| `m_fHeartRateHighBPM` | Type: `float`**<br />Range: 0 to ∞<br />Default: `220.0` | A heart rate above this will trigger a transition to this state [BPM] |
-| `m_fMeanArterialPressureLowKPA` | Type: `float`**<br />Range: 0 to ∞<br />Default: `5.21` | A mean arterial pressure below this will trigger a transition to this state [kPa] |
-| `m_fMeanArterialPressureHighKPA` | Type: `float`**<br />Range: 0 to ∞<br />Default: `29.5` | A mean arterial pressure above this will trigger a transition to this state [kPa] |
-| `m_fMaxHeartForMeanArterialPressureLowBPM` | Type: `float`**<br />Range: 0 to ∞<br />Default: `30.0` | Maximum heart rate for trigger due to low mean arterial pressure [bpm] |
-| `m_eBloodState` | Type: `int`****<br />Range: 0 to ∞<br />Default: `CLASS_4_HEMORRHAGE` | Blood volume at this level will trigger a transition to this state |
+| `m_fHeartRateLowBPM` | Type: `float`<br />Range: 0 to ∞<br />Default: `20.0` | A heart rate below this will trigger a transition to this state [BPM] |
+| `m_fHeartRateHighBPM` | Type: `float`<br />Range: 0 to ∞<br />Default: `220.0` | A heart rate above this will trigger a transition to this state [BPM] |
+| `m_fMeanArterialPressureLowKPA` | Type: `float`<br />Range: 0 to ∞<br />Default: `5.21` | A mean arterial pressure below this will trigger a transition to this state [kPa] |
+| `m_fMeanArterialPressureHighKPA` | Type: `float`<br />Range: 0 to ∞<br />Default: `29.5` | A mean arterial pressure above this will trigger a transition to this state [kPa] |
+| `m_fMaxHeartForMeanArterialPressureLowBPM` | Type: `float`<br />Range: 0 to ∞<br />Default: `30.0` | Maximum heart rate for trigger due to low mean arterial pressure [bpm] |
+| `m_eBloodState` | Type: `int`**<br />Range: 0 to ∞<br />Default: `CLASS_4_HEMORRHAGE` | Blood volume at this level will trigger a transition to this state |
+| `m_fSpO2` | Type: `float`<br />Range: 0 to 100<br />Default: `65.0` | A SpO2 value below this will trigger a transition to this state |
 
 #### `m_CardiacArrestDamageEffect`
 
 | Field | Value | Description |
 | --- | --- | --- |
-| `m_fBrainDamageRate` | Type: `float`**<br />Range: 0 to ∞<br />Default: `0.333` | Damage the brain takes per second |
-| `m_fEffectStartDelayS` | Type: `float`**<br />Range: 0 to ∞<br />Default: `10.0` | Delay in seconds before the effect starts [s] |
+| `m_fBrainDamageRate` | Type: `float`<br />Range: 0 to ∞<br />Default: `0.333` | Damage the brain takes per second |
+| `m_fEffectStartDelayS` | Type: `float`<br />Range: 0 to ∞<br />Default: `10.0` | Delay in seconds before the effect starts [s] |
 <br />
 
 Template for the `missionHeader` in a server config:
@@ -329,7 +330,8 @@ Template for the `missionHeader` in a server config:
                 "m_fMeanArterialPressureLowKPA": 7.11,
                 "m_fMeanArterialPressureHighKPA": 29.5,
                 "m_fMaxHeartForMeanArterialPressureLowBPM": 80.0,
-                "m_eBloodState": 3
+                "m_eBloodState": 3,
+                "m_fSpO2": "85.0"
             },
             "m_CriticalThresholds": {
                 "m_fHeartRateLowBPM": 30.0,
@@ -337,7 +339,8 @@ Template for the `missionHeader` in a server config:
                 "m_fMeanArterialPressureLowKPA": 5.21,
                 "m_fMeanArterialPressureHighKPA": 29.5,
                 "m_fMaxHeartForMeanArterialPressureLowBPM": 40.0,
-                "m_eBloodState": 4
+                "m_eBloodState": 4,
+                "m_fSpO2": "75.0"
             },
             "m_CardiacArrestThresholds": {
                 "m_fHeartRateLowBPM": 20.0,
@@ -345,7 +348,8 @@ Template for the `missionHeader` in a server config:
                 "m_fMeanArterialPressureLowKPA": 5.21,
                 "m_fMeanArterialPressureHighKPA": 29.5,
                 "m_fMaxHeartForMeanArterialPressureLowBPM": 30.0,
-                "m_eBloodState": 5
+                "m_eBloodState": 5,
+                "m_fSpO2": "65.0"
             },
             "m_CardiacArrestDamageEffect": {
                 "m_fBrainDamageRate": 0.333,
@@ -448,7 +452,7 @@ Summary of settings that can be modified in the server config:
 | `m_fTensionPneumothoraxStrokeVolumeScale` | Type: `float`<br />Range: 0 to 1<br />Default: `0.455` | Stroke volume gets multiplied by this scale during tension pneumothorax. |
 | `m_fDefaultRespiratoryRateBPM`        | Type: `float`<br />Range: 0 to ∞<br />Default: `14.573` | Default respiratory rate [breaths per minute] |
 | `m_fMaxRespiratoryRateBPM`            | Type: `float`<br />Range: 0 to ∞<br />Default: `40.0` | Maximum respiratory rate [breaths per minute] |
-| `m_fCPRPassiveVentilationRateBPM`     | Type: `float`<br />Range: 0 to ∞<br />Default: `0.3` | Passive ventilation rate during CPR [breaths per minute] |
+| `m_fCPRPassiveVentilationRateBPM`     | Type: `float`<br />Range: 0 to ∞<br />Default: `0.5` | Passive ventilation rate during CPR [breaths per minute] |
 | `m_fDefaultOxygenConsumptionMMOLPS`   | Type: `float`<br />Range: 0 to ∞<br />Default: `0.208` | Oxygen consumption at default SpO2 [mmol/s]. |
 | `m_fHypoxicOxygenConsumptionMMOLPS`   | Type: `float`<br />Range: 0 to ∞<br />Default: `0.013` | Oxygen consumption at hypoxic SpO2 [mmol/s]. |
 | `m_fDefaultRER`                       | Type: `float`<br />Range: 0 to ∞<br />Default: `0.8` | Respiratory exchange ratio at default SpO2. |
@@ -476,7 +480,7 @@ Template for the `missionHeader` in a server config:
             "m_fTensionPneumothoraxStrokeVolumeScale": 0.455,
             "m_fDefaultRespiratoryRateBPM": 14.573,
             "m_fMaxRespiratoryRateBPM": 40.0,
-            "m_fCPRPassiveVentilationRateBPM": 0.3,
+            "m_fCPRPassiveVentilationRateBPM": 0.5,
             "m_fDefaultOxygenConsumptionMMOLPS": 0.208,
             "m_fHypoxicOxygenConsumptionMMOLPS": 0.013,
             "m_fDefaultRER": 0.8,

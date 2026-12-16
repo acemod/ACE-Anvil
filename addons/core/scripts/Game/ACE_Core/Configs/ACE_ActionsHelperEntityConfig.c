@@ -11,7 +11,12 @@ class ACE_ActionsHelperEntityConfig
 	[Attribute(defvalue: "0 1.25 0", desc: "Offset for the helper prefab")]
 	protected vector m_vOffset;
 	
+	[Attribute(defvalue: "false", desc: "If true fits helper to entity's bounding box (also ignores m_vOffset)")]
+	protected bool m_bAdjustToBounds;
+	
 	protected typename m_tRequiredType;
+	
+	protected const float HELPER_ENTITY_SIZE = 2.0; // meters
 	
 	//----------------------------------------------------------------------------------------
 	void Init()
@@ -54,7 +59,22 @@ class ACE_ActionsHelperEntityConfig
 		EntitySpawnParams params = new EntitySpawnParams();
 		params.TransformMode = ETransformMode.WORLD;
 		entity.GetWorldTransform(params.Transform);
-		params.Transform[3] = params.Transform[3] + entity.VectorToParent(m_vOffset);
+		vector offset = m_vOffset;
+		
+		if (m_bAdjustToBounds)
+		{
+			vector mins, maxs;
+			entity.GetBounds(mins, maxs);
+			vector scales = (maxs - mins) / HELPER_ENTITY_SIZE;
+			offset = 0.5 * (maxs + mins);
+			
+			for (int i; i < 3; i++)
+			{
+				params.Transform[i] = params.Transform[i] * scales[i];
+			}
+		}
+		
+		params.Transform[3] = params.Transform[3] + entity.VectorToParent(offset);
 		
 		ACE_ActionsHelperEntity helper = ACE_ActionsHelperEntity.Cast(GetGame().SpawnEntityPrefabLocal(res, entity.GetWorld(), params));
 		if (!helper)

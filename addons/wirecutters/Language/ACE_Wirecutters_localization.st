@@ -1,6 +1,14 @@
 StringTable {
  ItemClassName "CustomStringTableItem"
  Items {
+  CustomStringTableItem "{6B215C5483A05387}" {
+   Id "ACE_Wirecutters-Item_Boltcutters_Name"
+   Target_en_us "Bolt Cutters"
+   Target_de_de "Bolzenschneider"
+   Modified 1797348624
+   Author "Kexanone"
+   LastChanged "Kexanone"
+  }
   CustomStringTableItem "{6A6B57640660E5CF}" {
    Id "ACE_Wirecutters-Item_Wirecutters_Description"
    Target_en_us "Tool for cutting wire fences and razor wires."

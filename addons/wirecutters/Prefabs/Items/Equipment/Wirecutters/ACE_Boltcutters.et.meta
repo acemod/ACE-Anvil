@@ -1,5 +1,5 @@
 MetaFileClass {
- Name "{8554ED3F088BADA6}Prefabs/Items/Equipment/Wirecutters/ACE_Wirecutters.et"
+ Name "{8554ED3F088BADA6}Prefabs/Items/Equipment/Wirecutters/ACE_Boltcutters.et"
  Configurations {
   EntityTemplateResourceClass PC {
   }

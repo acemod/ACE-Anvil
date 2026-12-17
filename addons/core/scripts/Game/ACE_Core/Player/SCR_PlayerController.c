@@ -110,8 +110,8 @@ modded class SCR_PlayerController : PlayerController
 	//! Check whether player is allowed deleting the entity
 	protected bool ACE_IsDeletionGrantedByServer(IEntity entityToDelete)
 	{
-		// Only physical loadtime entities can be deleted
-		if (!entityToDelete || !entityToDelete.IsLoaded() || !entityToDelete.GetVObject())
+		// Only physical entities can be deleted
+		if (!entityToDelete || !entityToDelete.GetVObject())
 			return false;
 		
 		SCR_ChimeraCharacter playerChar = SCR_ChimeraCharacter.Cast(GetControlledEntity());

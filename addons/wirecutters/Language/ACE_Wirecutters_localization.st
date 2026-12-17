@@ -5,6 +5,7 @@ StringTable {
    Id "ACE_Wirecutters-Item_Boltcutters_Name"
    Target_en_us "Bolt Cutters"
    Target_de_de "Bolzenschneider"
+   Target_ko_kr "볼트 커터"
    Modified 1797348624
    Author "Kexanone"
    LastChanged "Kexanone"
@@ -22,7 +23,7 @@ StringTable {
    Id "ACE_Wirecutters-Item_Wirecutters_Name"
    Target_en_us "Wire Cutters"
    Target_de_de "Seitenschneider"
-   Target_ko_kr "절단기"
+   Target_ko_kr "와이어 커터"
    Modified 1785420872
    Author "Kexanone"
    LastChanged "Kexanone"

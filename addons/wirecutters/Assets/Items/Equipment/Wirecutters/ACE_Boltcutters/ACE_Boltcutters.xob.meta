@@ -1,0 +1,39 @@
+MetaFileClass {
+ Name "{D250E162067484ED}Assets/Items/Equipment/Wirecutters/ACE_Boltcutters/ACE_Boltcutters.xob"
+ Configurations {
+  FBXResourceClass PC {
+   ExportSkinning 1
+   GenerateDefaultProfile 1
+   MaterialAssigns {
+    MaterialAssignClass "{649A07D76056D70D}" {
+     SourceMaterial "ACE_Boltcutter"
+     AssignedMaterial "{6C2C5F9BAE99BC39}Assets/Items/Equipment/Wirecutters/ACE_Boltcutters/Data/Body.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Boltcutter {
+    }
+   }
+   GeometryParams {
+    GeometryParam UCX_Boltcutter {
+     LayerPreset "ItemFireView"
+     SurfaceProperties {
+      "{469B8DA92D8109EC}Common/Materials/Game/Metal/metal_10mm_min.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+  }
+  FBXResourceClass PS4 : PC {
+  }
+  FBXResourceClass PS5 : PC {
+  }
+  FBXResourceClass HEADLESS : PC {
+  }
+ }
+}

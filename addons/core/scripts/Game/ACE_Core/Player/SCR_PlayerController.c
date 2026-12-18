@@ -1,7 +1,7 @@
 //------------------------------------------------------------------------------------------------
 modded class SCR_PlayerController : PlayerController
 {
-	protected static const float ACE_MAX_DELETED_DISTANCE_M = 5; // Maximum distance for deletion requests to be granted
+	protected static const float ACE_MAX_DELETED_DISTANCE_M = 15; // Maximum distance for deletion requests to be granted
 	
 	//------------------------------------------------------------------------------------------------
 	//! Request deletion of unreplicated entity from all machines
@@ -37,12 +37,16 @@ modded class SCR_PlayerController : PlayerController
 	//! Called from local player
 	void ACE_RequestDestroyEntity(IEntity entity, vector hitPosDirNorm[3], int deletionDelayMS = -1)
 	{
-		Rpc(RpcAsk_ACE_DestroyEntity, entity.GetID(), hitPosDirNorm, deletionDelayMS);
+		RplId rplId = SCR_EntityHelper.EntityToRplId(entity);
+		if (rplId.IsValid())
+			Rpc(RpcAsk_ACE_DestroyRplEntity, rplId, hitPosDirNorm, deletionDelayMS);
+		else
+			Rpc(RpcAsk_ACE_DestroyDestructibleEntity, entity.GetID(), hitPosDirNorm, deletionDelayMS);
 	}
 	
 	//------------------------------------------------------------------------------------------------
 	[RplRpc(RplChannel.Reliable, RplRcver.Server)]
-	protected void RpcAsk_ACE_DestroyEntity(EntityID entityID, vector hitPosDirNorm[3], int deletionDelayMS)
+	protected void RpcAsk_ACE_DestroyDestructibleEntity(EntityID entityID, vector hitPosDirNorm[3], int deletionDelayMS)
 	{
 		SCR_DestructibleEntity entity = SCR_DestructibleEntity.Cast(GetGame().GetWorld().FindEntityByID(entityID));
 		if (!entity)
@@ -70,11 +74,44 @@ modded class SCR_PlayerController : PlayerController
 	}
 	
 	//------------------------------------------------------------------------------------------------
+	[RplRpc(RplChannel.Reliable, RplRcver.Server)]
+	protected void RpcAsk_ACE_DestroyRplEntity(RplId entityID, vector hitPosDirNorm[3], int deletionDelayMS)
+	{
+		IEntity entity = SCR_EntityHelper.RplIdToEntity(entityID);
+		if (!entity)
+			return;
+		
+		if (!ACE_IsDeletionGrantedByServer(entity))
+			return;
+		
+		SCR_DamageManagerComponent damageManager = SCR_DamageManagerComponent.Cast(entity.FindComponent(DamageManagerComponent));
+		if (!damageManager)
+			return;
+		
+		float health = damageManager.GetHealth();
+		if (health > 0)
+			damageManager.Kill(damageManager.GetInstigator());
+		
+		if (deletionDelayMS <= 0)
+			return;
+		
+		ACE_LoadtimeEntityManager manager = ACE_LoadtimeEntityManager.GetInstance();
+		if (!manager)
+			return;
+		
+		// Delete immediately if it was already destroyed
+		if (health <= 0)
+			SCR_EntityHelper.DeleteEntityAndChildren(entity);
+		else
+			GetGame().GetCallqueue().CallLater(SCR_EntityHelper.DeleteEntityAndChildren, deletionDelayMS, false, entity);
+	}
+	
+	//------------------------------------------------------------------------------------------------
 	//! Check whether player is allowed deleting the entity
 	protected bool ACE_IsDeletionGrantedByServer(IEntity entityToDelete)
 	{
-		// Only physical loadtime entities can be deleted
-		if (!entityToDelete || !entityToDelete.IsLoaded() || !entityToDelete.GetVObject())
+		// Only physical entities can be deleted
+		if (!entityToDelete || !entityToDelete.GetVObject())
 			return false;
 		
 		SCR_ChimeraCharacter playerChar = SCR_ChimeraCharacter.Cast(GetControlledEntity());

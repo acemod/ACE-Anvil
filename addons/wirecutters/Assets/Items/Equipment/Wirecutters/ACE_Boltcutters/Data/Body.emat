@@ -1,0 +1,7 @@
+MatPBRBasic {
+ RoughnessScale 0.55
+ AOScale 0.55
+ CavityFromAO 0
+ BCRMap "{E2B9A259B5FE222C}Assets/Items/Equipment/Wirecutters/ACE_Boltcutters/Data/Body_BCR.edds"
+ NMOMap "{DA6119CB6C8970B2}Assets/Items/Equipment/Wirecutters/ACE_Boltcutters/Data/Body_NMO.edds"
+}

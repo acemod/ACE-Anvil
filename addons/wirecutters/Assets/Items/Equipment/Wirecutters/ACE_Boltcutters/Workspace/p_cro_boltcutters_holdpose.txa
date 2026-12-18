@@ -1,0 +1,321 @@
+$animation "" {
+ #version 2
+ #fps 30
+ #numFrames 0
+ $nodeDiff "Spine1" {
+  $keys q {
+   $frame 0 {
+   }
+  }
+  $nodeDiff "Stomach1" {
+   $keys t q {
+    $frame 0 {
+    }
+   }
+  }
+  $nodeDiff "Spine2" {
+   $keys q {
+    $frame 0 {
+    }
+   }
+   $nodeDiff "Spine3" {
+    $keys q {
+     $frame 0 {
+     }
+    }
+    $nodeDiff "Stomach2" {
+     $keys t q {
+      $frame 0 {
+      }
+     }
+    }
+    $nodeDiff "Spine4" {
+     $keys q {
+      $frame 0 {
+      }
+     }
+     $nodeDiff "Stomach3" {
+      $keys t q {
+       $frame 0 {
+       }
+      }
+     }
+     $nodeDiff "Spine5" {
+      $keys q {
+       $frame 0 {
+       }
+      }
+      $nodeDiff "Neck1" {
+       $keys q {
+        $frame 0 {
+        }
+       }
+       $nodeDiff "Neck2" {
+        $keys q {
+         $frame 0 {
+         }
+        }
+        $nodeDiff "Neck3" {
+         $keys q {
+          $frame 0 {
+          }
+         }
+         $nodeDiff "Head" {
+          $keys q {
+           $frame 0 {
+           }
+          }
+         }
+        }
+       }
+      }
+      $node "LeftShoulder" {
+       $keys q {
+        $frame 0 {
+         #q 0.47025254 -0.48229435 -0.5247122 -0.52051109
+        }
+       }
+       $node "LeftArm" {
+        $keys q {
+         $frame 0 {
+          #q 0.34979218 0.06846257 -0.36842999 -0.85861373
+         }
+        }
+        $node "LeftArmVolume" {
+         $keys q {
+          $frame 0 {
+           #q -0.21164408 -0.01173975 -0.00268284 -0.97727251
+          }
+         }
+        }
+        $node "LeftArmTwist" {
+         $keys q {
+          $frame 0 {
+           #q 0.00070349 0.18094841 0.00435416 0.9834826
+          }
+         }
+         $node "LeftForeArm" {
+          $keys q {
+           $frame 0 {
+            #q -0.6335662 0.32888743 -0.38247225 -0.58663589
+           }
+          }
+          $node "LeftForeArmVolume" {
+           $keys q {
+            $frame 0 {
+             #q -0.15487203 0.3390305 -0.19515491 0.90718657
+            }
+           }
+          }
+          $node "LeftForeArmTwist" {
+           $keys q {
+            $frame 0 {
+             #q -0.00028599 0.16549021 -0.00040637 0.98621124
+            }
+           }
+           $node "LeftHandUpperVolume" {
+            $keys q {
+             $frame 0 {
+              #q 0.12127657 0.81594282 -0.0045482 0.56525105
+             }
+            }
+           }
+           $node "LeftHand" {
+            $keys t q {
+             $frame 0 {
+              #t -0.0002257 0.1320442 -0.0005137
+              #q -0.07712457 0.76263756 -0.17032737 0.61921263
+             }
+            }
+            $node "LeftHandThumb1" {
+             $keys t q {
+              $frame 0 {
+               #t -0.0107136 -0.0063783 -0.0053735
+               #q -0.0438987 -0.63337344 0.24574485 0.73247558
+              }
+             }
+             $node "LeftHandThumb2" {
+              $keys t q {
+               $frame 0 {
+                #t 0.000008 0.0316086 0.0000169
+                #q 0.12057818 -0.02696665 0.10483087 0.98678482
+               }
+              }
+              $node "LeftHandThumb3" {
+               $keys t q {
+                $frame 0 {
+                 #t -0.0000279 0.0461345 0.0000147
+                 #q -0.28380874 -0.44969177 0.02871849 0.84640735
+                }
+               }
+               $node "LeftHandThumb4" {
+                $keys t q {
+                 $frame 0 {
+                  #t -0.0000006 0.0318682 -0.0000123
+                  #q -0.18823868 -0.00000234 -0.00058155 0.98212326
+                 }
+                }
+               }
+              }
+             }
+            }
+            $node "LeftHandIndex1" {
+             $keys t q {
+              $frame 0 {
+               #t -0.0266572 0.0269282 -0.0003041
+               #q -0.00049867 -0.10830537 0.07434237 0.99133384
+              }
+             }
+             $node "LeftHandIndex2" {
+              $keys t q {
+               $frame 0 {
+                #t -0.0000036 0.0717131 -0.0000077
+                #q -0.2045652 -0.02203147 0.01054215 0.97854823
+               }
+              }
+              $node "LeftHandIndex3" {
+               $keys t q {
+                $frame 0 {
+                 #t 0 0.0380779 0.0000007
+                 #q 0.58265984 -0.06024215 -0.0424118 -0.80937004
+                }
+               }
+               $node "LeftHandIndex4" {
+                $keys t q {
+                 $frame 0 {
+                  #t -0.0000088 0.0253931 -0.0000247
+                  #q -0.52552748 0.00047553 -0.00051853 0.85077643
+                 }
+                }
+               }
+              }
+             }
+            }
+            $node "LeftHandMiddle1" {
+             $keys t q {
+              $frame 0 {
+               #t -0.0112445 0.0271386 0.0031495
+               #q -0.01083247 0.01791432 0.02651459 0.99942917
+              }
+             }
+             $node "LeftHandMiddle2" {
+              $keys t q {
+               $frame 0 {
+                #t 0.0000035 0.0791384 0
+                #q -0.20944175 -0.01487061 -0.0083046 0.97767293
+               }
+              }
+              $node "LeftHandMiddle3" {
+               $keys t q {
+                $frame 0 {
+                 #t 0.0000015 0.0399215 0.0000308
+                 #q 0.64817446 0.002138 0.03154194 -0.76083541
+                }
+               }
+               $node "LeftHandMiddle4" {
+                $keys t q {
+                 $frame 0 {
+                  #t 0.0001821 0.0301333 0.0000192
+                  #q 0.49465078 0.03156084 -0.0918507 -0.86364812
+                 }
+                }
+               }
+              }
+             }
+            }
+            $node "LeftHandRing1" {
+             $keys t q {
+              $frame 0 {
+               #t 0.0038723 0.0276417 0.0019817
+               #q -0.00900494 0.06190646 -0.0025993 0.99803805
+              }
+             }
+             $node "LeftHandRing2" {
+              $keys t q {
+               $frame 0 {
+                #t -0.0000007 0.0786291 0.0000063
+                #q -0.19985752 -0.00204367 -0.0231297 0.97954988
+               }
+              }
+              $node "LeftHandRing3" {
+               $keys t q {
+                $frame 0 {
+                 #t 0.0000016 0.0334187 0.0000007
+                 #q -0.62342614 -0.00237583 -0.00153756 0.78187728
+                }
+               }
+               $node "LeftHandRing4" {
+                $keys t q {
+                 $frame 0 {
+                  #t -0.0000004 0.0314506 0.0000128
+                  #q -0.48733026 -0.00018468 0.00028905 0.87321776
+                 }
+                }
+               }
+              }
+             }
+            }
+            $node "LeftHandPinky1" {
+             $keys t q {
+              $frame 0 {
+               #t 0.0255417 0.0277052 -0.0012694
+               #q -0.04027593 -0.00114179 -0.02981332 0.99874318
+              }
+             }
+             $node "LeftHandPinky2" {
+              $keys t q {
+               $frame 0 {
+                #t -0.0031106 0.0714236 -0.0000079
+                #q -0.01492777 0.1369801 0.01730451 0.99031025
+               }
+              }
+              $node "LeftHandPinky3" {
+               $keys t q {
+                $frame 0 {
+                 #t -0.0000045 0.0272573 0.0000042
+                 #q -0.51693261 -0.03584826 -0.02000985 0.85504103
+                }
+               }
+               $node "LeftHandPinky4" {
+                $keys t q {
+                 $frame 0 {
+                  #t -0.0000032 0.0226147 -0.0000245
+                  #q -0.54795605 -0.01171732 0.06882021 0.83358902
+                 }
+                }
+               }
+              }
+             }
+            }
+            $node "LeftHandInbetween" {
+             $keys t q {
+              $frame 0 {
+               #t -0.0415687 0.0642539 -0.0247446
+               #q -0.0468982 0.0043972 0.0703764 0.99640775
+              }
+             }
+            }
+            $node "LeftHandProp" {
+             $keys t q {
+              $frame 0 {
+               #t -0.1022424 0.133144 -0.0498298
+               #q 0.4620471 0.54811239 0.48956698 0.49639639
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+ $custProps {
+  #custProp "profile" "ACE_UpperbodyADD_LArmABS_LHandABS"
+  #custProp "sourceFile" "Character_AnimationRig_Boltcutters.blend"
+ }
+}

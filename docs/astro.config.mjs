@@ -14,6 +14,7 @@ export default defineConfig({
 
   image: {
     remotePatterns: [{ protocol: 'https', hostname: 'www.plantuml.com', pathname: '/plantuml/**' }],
+    objectFit: 'contain',
   },
 
   markdown: {

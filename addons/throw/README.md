@@ -23,13 +23,16 @@ Open `addon.gproj` in Workbench. Edit **Configs/ACE/Settings.conf** for shared d
 | Group | Setting | Default | Options |
 | --- | --- | --- | --- |
 | Preview | Show trajectory and show landing dot | Both on | Enable either, both or neither |
+| Preview | Short guide | Off | Overrides both preview toggles. The line fades from the active color’s opacity to zero over its last 20% and never shows a landing dot. |
+| Preview | Short guide distance | 15 m | Choose 1–100 m along the arc. The guide ends sooner if it hits something. |
 | Preview | Line thickness and dot radius | 2 px and 0.11 m | 1–8 px and 0.02–0.50 m |
-| Preview | Preview color and live color | White and orange | Color pickers with opacity |
+| Preview | Preview color and live color | White at 50% opacity and opaque orange | Color pickers with opacity |
 | Power | Power levels | 5 | 2–20 steps |
 | Power | Overhand and underhand starting levels | 5 and 3 | 1 through the configured level count |
 | Power | Minimum and maximum speed | 15% and 100% | 10–100% of native launch speed, evenly spaced between endpoints |
 | Throw | Start underhand | Off | Choose the initial throwing style |
-| Throw | Underhand drop | 4° | 0–30° below aim |
+| Throw | Underhand drop | 5° | Base angle below aim before loft (0–30°) |
+| Throw | Underhand loft | 20° | Adds 0–30° near level aim and reduces speed to keep a similar landing distance on flat ground. Fades out for steep throws. Set to 0° for the original arc. |
 | Throw | Allow cooking | On | Enable timed grenade cooking |
 
 Starting levels are capped at the configured level count. The maximum speed caps the minimum. For example, seven levels from 20% to 80% give 50% launch speed at level four. The preview and the server use the same scale.
@@ -38,7 +41,7 @@ Starting levels are capped at the configured level count. The maximum speed caps
 
 ## How the throw works
 
-The underhand animation keeps the stock pin pull and uses a right-arm swing so the free arm and legs can follow the walking animation. Releasing locks aim and power. The grenade leaves the moving palm about 0.37 seconds into the swing. A quick tap lets the pin pull and lowering motion finish first.
+The underhand animation keeps the stock pin pull and uses a right-arm swing so the free arm and legs can follow the walking animation. Releasing locks aim and power. Power changes launch speed, arm reach and follow-through. Light throws use the same release timing as hard throws. The grenade leaves the animated hand about 0.36 seconds into either stroke. A quick tap in either mode queues the same swing as a held throw. The first 1.20 seconds from pressing the button allow the pin pull and shoulder turn to finish. Cooking continues in real time.
 
 The line starts at the estimated release point. The dot shows first contact with a surface, even if a cooked fuse will expire sooner. The guide uses world gravity, a swept sphere and drag calibrated for the stock M67. It cannot predict rolling, bounces or detonation. Movement, nearby obstacles and different grenade models can affect the result.
 
@@ -47,6 +50,8 @@ The line starts at the estimated release point. The dot shows first contact with
 `Language/ACE_Throw_localization.st` contains the player-facing hints in Czech, English, French, German, Italian, Japanese, Korean, Polish, Brazilian Portuguese, Russian, Simplified Chinese, Spanish and Ukrainian. After editing the source table, regenerate the runtime tables in Workbench. Keep both power placeholders, %1 for the selected level and %2 for the total.
 
 ## Compatibility
+
+After the pull, the local player sees a separate pin attached to the left index finger. It uses the equipped model’s existing meshes. The script recognizes the RGD-5, M67 and SafeClip layouts and leaves other layouts to the native animation.
 
 Cookable grenades use their own `SOUND_THROWN` event. If the grenade has no such event, the stock M67 lever sound provides feedback. Mods that start separate release sounds outside this event may need integration.
 

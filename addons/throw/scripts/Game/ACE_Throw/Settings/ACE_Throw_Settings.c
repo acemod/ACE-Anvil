@@ -8,13 +8,19 @@ class ACE_Throw_Settings : ACE_ModSettings
 	[Attribute("1", UIWidgets.CheckBox, "Mark first contact, even when the line is hidden.", category: "Preview")]
 	bool m_bShowLandingDot = true;
 
+	[Attribute("0", UIWidgets.CheckBox, "Override the line and dot settings with a guide that fades over its final 20% and never shows a landing dot.", category: "Preview")]
+	bool m_bShortGuide;
+
+	[Attribute("15", UIWidgets.Slider, "Maximum short guide distance along the arc in metres.", "1 100 1", category: "Preview")]
+	float m_fShortGuideDistance = 15;
+
 	[Attribute("2", UIWidgets.Slider, "Line thickness in pixels.", "1 8 0.5", category: "Preview")]
 	float m_fLineThickness = 2;
 
 	[Attribute("0.11", UIWidgets.Slider, "First contact marker radius in metres.", "0.02 0.5 0.01", category: "Preview")]
 	float m_fDotRadius = 0.11;
 
-	[Attribute("0.960785 0.960785 0.960785 1", UIWidgets.ColorPicker, "Line and dot colour.", category: "Preview")]
+	[Attribute("0.960785 0.960785 0.960785 0.5", UIWidgets.ColorPicker, "Line and dot colour.", category: "Preview")]
 	ref Color m_PreviewColor;
 
 	[Attribute("1 0.22 0 1", UIWidgets.ColorPicker, "Line and dot colour while the fuse is burning.", category: "Preview")]
@@ -38,8 +44,11 @@ class ACE_Throw_Settings : ACE_ModSettings
 	[Attribute("0", UIWidgets.CheckBox, "Start in underhand mode. Prone always uses overhand.", category: "Throw")]
 	bool m_bStartUnderhand;
 
-	[Attribute("4", UIWidgets.Slider, "Degrees below aim for the underhand arc.", "0 30 1", category: "Throw")]
-	float m_fUnderhandDrop = 4;
+	[Attribute("5", UIWidgets.Slider, "Degrees below aim for the underhand arc.", "0 30 1", category: "Throw")]
+	float m_fUnderhandDrop = 5;
+
+	[Attribute("20", UIWidgets.Slider, "Extra underhand loft near level aim in degrees. Reduces speed to preserve range.", "0 30 1", category: "Throw")]
+	float m_fUnderhandLoft = 20;
 
 	[Attribute("1", UIWidgets.CheckBox, "Allow players to start the fuse on a held timed grenade.", category: "Throw")]
 	bool m_bAllowCooking = true;
@@ -78,11 +87,13 @@ class ACE_Throw_Settings : ACE_ModSettings
 		m_iUnderhandPower = Math.ClampInt(m_iUnderhandPower, 1, m_iPowerLevels);
 		m_iMaxSpeedPercent = Math.ClampInt(m_iMaxSpeedPercent, 10, 100);
 		m_iMinSpeedPercent = Math.ClampInt(m_iMinSpeedPercent, 10, m_iMaxSpeedPercent);
+		m_fShortGuideDistance = Math.Clamp(m_fShortGuideDistance, 1, 100);
 		m_fLineThickness = Math.Clamp(m_fLineThickness, 1, 8);
 		m_fDotRadius = Math.Clamp(m_fDotRadius, 0.02, 0.5);
 		m_fUnderhandDrop = Math.Clamp(m_fUnderhandDrop, 0, 30);
+		m_fUnderhandLoft = Math.Clamp(m_fUnderhandLoft, 0, 30);
 		if (!m_PreviewColor)
-			m_PreviewColor = Color.FromInt(0xFFF5F5F5);
+			m_PreviewColor = Color.FromInt(0x80F5F5F5);
 		if (!m_LiveColor)
 			m_LiveColor = Color.FromInt(0xFFFF3800);
 	}

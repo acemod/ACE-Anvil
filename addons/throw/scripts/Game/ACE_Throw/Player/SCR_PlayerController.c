@@ -6,6 +6,7 @@ modded class SCR_PlayerController
 	protected int m_iACE_Throw_OverhandPower;
 	protected int m_iACE_Throw_UnderhandPower;
 	protected IEntity m_ACE_Throw_Live;
+	protected ref ACE_Throw_Pin m_ACE_Throw_Pin;
 
 	//------------------------------------------------------------------------------------------------
 	ACE_Throw_Settings ACE_Throw_GetSettings()
@@ -44,14 +45,13 @@ modded class SCR_PlayerController
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected bool ACE_Throw_Holding(CharacterControllerComponent controller, IEntity grenade)
+	protected SCR_CharacterCommandHandlerComponent ACE_Throw_Handler(CharacterControllerComponent controller)
 	{
 		CharacterAnimationComponent animation = controller.GetAnimationComponent();
 		if (!animation)
-			return false;
+			return null;
 
-		SCR_CharacterCommandHandlerComponent handler = SCR_CharacterCommandHandlerComponent.Cast(animation.GetCommandHandler());
-		return handler && handler.ACE_Throw_IsHolding(grenade);
+		return SCR_CharacterCommandHandlerComponent.Cast(animation.GetCommandHandler());
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -88,33 +88,18 @@ modded class SCR_PlayerController
 	}
 
 	//------------------------------------------------------------------------------------------------
-	void ACE_Throw_Release(CharacterControllerComponent controller, IEntity grenade, bool low, vector direction, int power)
+	void ACE_Throw_Release(CharacterControllerComponent controller, bool low, vector direction, int power)
 	{
 		ChimeraCharacter character = ChimeraCharacter.Cast(GetControlledEntity());
 		if (!character || character.GetCharacterController() != controller)
 			return;
 
-		// Detach directly from the animated palm on the forward stroke.
+		ACE_Throw_Settings settings = ACE_Throw_GetSettings();
+		float scale = settings.Scale(power);
 		if (low)
-		{
-			controller.GetWeaponManagerComponent().Throw(direction, ACE_Throw_GetSettings().Scale(power));
-			return;
-		}
+			direction = ACE_Throw_Trajectory.Lob(character, direction, settings.m_fUnderhandLoft, scale);
 
-		// The equipped item is parented to an animated socket. Use world space explicitly.
-		vector transform[4];
-		grenade.GetWorldTransform(transform);
-		vector hand = transform[3];
-		vector release = ACE_Throw_Trajectory.Origin(character, grenade, direction, false);
-		transform[3] = release;
-		grenade.SetWorldTransform(transform);
-		if (vector.DistanceSq(grenade.GetOrigin(), release) > 0.01)
-		{
-			transform[3] = hand;
-			grenade.SetWorldTransform(transform);
-		}
-
-		controller.GetWeaponManagerComponent().Throw(direction, ACE_Throw_GetSettings().Scale(power));
+		controller.GetWeaponManagerComponent().Throw(direction, scale);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -126,12 +111,31 @@ modded class SCR_PlayerController
 
 		ChimeraCharacter character = ChimeraCharacter.Cast(GetControlledEntity());
 		if (!character)
+		{
+			m_ACE_Throw_Pin = null;
 			return;
+		}
 
 		CharacterControllerComponent controller = character.GetCharacterController();
 		IEntity grenade = ACE_Throw_Grenade(controller);
 		if (!grenade)
+		{
+			m_ACE_Throw_Pin = null;
+
 			return;
+		}
+
+		SCR_CharacterCommandHandlerComponent handler = ACE_Throw_Handler(controller);
+		bool holding = handler && handler.ACE_Throw_IsHolding(grenade);
+		if (holding || (handler && handler.ACE_Throw_IsPending(grenade)))
+		{
+			if (!m_ACE_Throw_Pin || m_ACE_Throw_Pin.m_Item != grenade)
+				m_ACE_Throw_Pin = new ACE_Throw_Pin(character, grenade);
+
+			m_ACE_Throw_Pin.Update(character);
+		}
+		else
+			m_ACE_Throw_Pin = null;
 
 		InputManager input = GetGame().GetInputManager();
 		if (!input || GetGame().GetMenuManager().GetTopMenu())
@@ -144,7 +148,6 @@ modded class SCR_PlayerController
 			m_bACE_Throw_Underhand = !m_bACE_Throw_Underhand;
 
 		int power = ACE_Throw_Power();
-		bool holding = ACE_Throw_Holding(controller, grenade);
 		if (holding)
 		{
 			input.ActivateContext("ACE_Throw_AimContext");
@@ -183,13 +186,17 @@ modded class SCR_PlayerController
 				Rpc(RpcAsk_ACE_Throw_Cook, replica.Id());
 		}
 
-		if (!settings.m_bShowTrajectory && !settings.m_bShowLandingDot)
+		if (!settings.m_bShortGuide && !settings.m_bShowTrajectory && !settings.m_bShowLandingDot)
 			return;
 
 		bool low = ACE_Throw_IsLow();
 		vector direction = ACE_Throw_Trajectory.Direction(character, low, settings.m_fUnderhandDrop);
+		float scale = settings.Scale(power);
+		if (low)
+			direction = ACE_Throw_Trajectory.Lob(character, direction, settings.m_fUnderhandLoft, scale);
+
 		vector origin = ACE_Throw_Trajectory.Origin(character, grenade, direction, low);
-		vector velocity = ACE_Throw_Trajectory.PreviewVelocity(character, origin, direction, settings.Scale(power));
+		vector velocity = ACE_Throw_Trajectory.PreviewVelocity(character, origin, direction, scale);
 		ACE_Throw_Trajectory.Draw(character, origin, velocity, settings, grenade == m_ACE_Throw_Live);
 	}
 
@@ -272,7 +279,8 @@ modded class SCR_PlayerController
 		if (!Replication.IsServer() || grenade == m_ACE_Throw_Live)
 			return;
 
-		if (!ACE_Throw_Holding(controller, grenade))
+		SCR_CharacterCommandHandlerComponent handler = ACE_Throw_Handler(controller);
+		if (!handler || !handler.ACE_Throw_IsHolding(grenade))
 			return;
 
 		TimerTriggerComponent timer = TimerTriggerComponent.Cast(grenade.FindComponent(TimerTriggerComponent));

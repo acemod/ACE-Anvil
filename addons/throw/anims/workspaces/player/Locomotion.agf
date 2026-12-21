@@ -3,7 +3,7 @@ AnimSrcGraphFile {
   AnimSrcGraphSheet Movements {
    Nodes {
     AnimSrcNodeBlendN ThrowFullbodyBN {
-     BlendWeight "AimY * (1 - AceThrowSwing)"
+     BlendWeight "AimY * (1 - ACE_Throw_Swing)"
     }
    }
   }

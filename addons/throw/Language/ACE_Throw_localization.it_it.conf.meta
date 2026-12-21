@@ -1,0 +1,6 @@
+MetaFileClass {
+ Name "{6B35AD90EA7D3115}Language/ACE_Throw_localization.it_it.conf"
+ Configurations {
+  CONFResourceClass PC {}
+ }
+}

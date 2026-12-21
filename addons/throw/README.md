@@ -1,6 +1,6 @@
-# Ace Throw
+# ACE Throw
 
-Ace Throw adds a low underhand toss, adjustable throw power and a trajectory preview to hand grenades in Arma Reforger. It runs standalone. Load `AceThrow` (`6B35AD90EA7C1F82`) on both the server and clients. The only dependency is Arma Reforger.
+ACE Throw adds a low underhand toss, adjustable throw power and a trajectory preview to hand grenades in Arma Reforger. Load `ACE_Throw` (`6B35AD90EA7C1F82`) on both the server and clients. Requires Arma Reforger and ACE Core. Use `dev.gproj` with ACE Core Dev for development.
 
 ## Controls
 
@@ -18,7 +18,7 @@ Cooking is enabled by default. Hold the throw button and press **R** to start th
 
 ## Workbench attributes
 
-Open `addon.gproj` in Workbench. Edit **Configs/AceThrow.conf** for shared defaults. To customize one mission, add **ACETHROW_SettingsComponent** to its Game Mode and expand **Ace Throw → Settings**. The mission settings take precedence as a complete set. Save and start a new session to pick up edits. Use the same content on the server and clients.
+Open `addon.gproj` in Workbench. Edit **Configs/ACE/Settings.conf** for shared defaults. To customize one mission, add **ACE_Throw_SettingsComponent** to its Game Mode and expand **ACE Throw → Settings**. The mission settings take precedence as a complete set. Save and start a new session to pick up edits. Use the same content on the server and clients.
 
 | Group | Setting | Default | Options |
 | --- | --- | --- | --- |
@@ -44,7 +44,7 @@ The line starts at the estimated release point. The dot shows first contact with
 
 ## Localization
 
-`Language/AceThrow.st` contains the player-facing hints in Czech, English, French, German, Italian, Japanese, Korean, Polish, Brazilian Portuguese, Russian, Simplified Chinese, Spanish and Ukrainian. After editing the source table, regenerate the runtime tables in Workbench. Keep both power placeholders, %1 for the selected level and %2 for the total.
+`Language/ACE_Throw_localization.st` contains the player-facing hints in Czech, English, French, German, Italian, Japanese, Korean, Polish, Brazilian Portuguese, Russian, Simplified Chinese, Spanish and Ukrainian. After editing the source table, regenerate the runtime tables in Workbench. Keep both power placeholders, %1 for the selected level and %2 for the total.
 
 ## Compatibility
 

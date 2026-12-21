@@ -6,8 +6,8 @@ AnimSrcGraphFile {
      EditorPos 0 0
      BlendTime "0.32"
      BlendFn "S"
-     TriggerOn "AceThrowLow && Stance != 2"
-     TriggerOff "!AceThrowLow || Stance == 2"
+     TriggerOn "ACE_Throw_Low && Stance != 2"
+     TriggerOff "!ACE_Throw_Low || Stance == 2"
      Child0 "MasterControl"
      Child1 "AceThrowGesture"
      Optimization "Always eval left"
@@ -38,14 +38,14 @@ AnimSrcGraphFile {
        ToState "Swing"
        Duration "0.05"
        StartTime "0"
-       Condition "AceThrowSwing"
+       Condition "ACE_Throw_Swing"
       }
       AnimSrcNodeTransition "{6B35AD90EA7D2104}" {
        FromState "Swing"
        ToState "Ready"
        Duration "0.2"
        StartTime "0"
-       Condition "!AceThrowSwing"
+       Condition "!ACE_Throw_Swing"
       }
      }
     }

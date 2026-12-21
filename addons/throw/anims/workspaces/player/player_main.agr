@@ -1,9 +1,9 @@
 AnimSrcGraph {
  ControlTemplate AnimSrcGCT "{5190AC4BE1BF436F}" {
   Variables {
-   AnimSrcGCTVarBool AceThrowLow {
+   AnimSrcGCTVarBool ACE_Throw_Low {
    }
-   AnimSrcGCTVarBool AceThrowSwing {
+   AnimSrcGCTVarBool ACE_Throw_Swing {
    }
   }
  }

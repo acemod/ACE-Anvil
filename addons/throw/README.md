@@ -14,7 +14,7 @@ Equip a hand grenade. Hold the normal throw button to aim and release it to thro
 
 You start overhand at **5/5**. Underhand starts at **3/5**. Each style remembers its power for the session. Going prone forces overhand. Standing or crouching restores your preferred style. Alt freelook lets you look around without redirecting the throw.
 
-Cooking is enabled by default. Hold the throw button and press **R** to start the fuse. The line and landing dot turn orange and you hear the grenade's lever or fuse pop once. If you skip cooking, the pop plays on release instead. If a mission disables cooking, R keeps its normal cancel binding. The timer continues during the swing and the grenade can explode in your hand. Holding aim alone leaves the fuse untouched.
+Cooking is enabled by default. Hold the throw button and press **R** to start the fuse. The line and landing dot turn orange and nearby players hear the grenade's lever or fuse pop once, including the thrower. If you skip cooking, the pop plays on release instead. If a mission disables cooking, R keeps its normal cancel binding. The timer continues during the swing and the grenade can explode in your hand. Holding aim alone leaves the fuse untouched.
 
 ## Workbench attributes
 
@@ -47,6 +47,8 @@ The line starts at the estimated release point. The dot shows first contact with
 `Language/ACE_Throw_localization.st` contains the player-facing hints in Czech, English, French, German, Italian, Japanese, Korean, Polish, Brazilian Portuguese, Russian, Simplified Chinese, Spanish and Ukrainian. After editing the source table, regenerate the runtime tables in Workbench. Keep both power placeholders, %1 for the selected level and %2 for the total.
 
 ## Compatibility
+
+Cookable grenades use their own `SOUND_THROWN` event. If the grenade has no such event, the stock M67 lever sound provides feedback. Mods that start separate release sounds outside this event may need integration.
 
 The addon extends `player_main.agr` and adjusts the `ThrowFullbodyBN` pitch blend in `Locomotion.agf` during the underhand swing. The character graph keeps the base movement active. The grenade and recovery sets inherit the stock one-handed and unarmed sets. They use the unused `ThrowOverhand.Adj.ToErect` and `ThrowOverhand.Adj.ToProne` slots for the two right-arm clips. The latter is a slot name. Prone throws remain overhand.
 

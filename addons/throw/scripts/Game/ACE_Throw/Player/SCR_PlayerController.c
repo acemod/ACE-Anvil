@@ -6,7 +6,6 @@ modded class SCR_PlayerController
 	protected int m_iACE_Throw_OverhandPower;
 	protected int m_iACE_Throw_UnderhandPower;
 	protected IEntity m_ACE_Throw_Live;
-	protected SoundComponent m_ACE_Throw_CookSound;
 
 	//------------------------------------------------------------------------------------------------
 	ACE_Throw_Settings ACE_Throw_GetSettings()
@@ -95,24 +94,13 @@ modded class SCR_PlayerController
 		if (!character || character.GetCharacterController() != controller)
 			return;
 
-		// Underhand releases directly from the animated palm.
-		if (!low)
-			ACE_Throw_PositionOverhand(character, grenade, direction);
+		// Detach directly from the animated palm on the forward stroke.
+		if (low)
+		{
+			controller.GetWeaponManagerComponent().Throw(direction, ACE_Throw_GetSettings().Scale(power));
+			return;
+		}
 
-		// Throw emits SOUND_THROWN synchronously. Suppress only the cooker's replay.
-		SoundComponent sound;
-		if (grenade == m_ACE_Throw_Live)
-			sound = m_ACE_Throw_CookSound;
-
-		controller.GetWeaponManagerComponent().Throw(direction, ACE_Throw_GetSettings().Scale(power));
-
-		if (sound)
-			sound.TerminateAll();
-	}
-
-	//------------------------------------------------------------------------------------------------
-	protected void ACE_Throw_PositionOverhand(ChimeraCharacter character, IEntity grenade, vector direction)
-	{
 		// The equipped item is parented to an animated socket. Use world space explicitly.
 		vector transform[4];
 		grenade.GetWorldTransform(transform);
@@ -125,6 +113,8 @@ modded class SCR_PlayerController
 			transform[3] = hand;
 			grenade.SetWorldTransform(transform);
 		}
+
+		controller.GetWeaponManagerComponent().Throw(direction, ACE_Throw_GetSettings().Scale(power));
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -290,7 +280,11 @@ modded class SCR_PlayerController
 			return;
 
 		timer.SetLive();
-		ACE_Throw_ConfirmCook(grenade);
+		m_ACE_Throw_Live = grenade;
+		SCR_CharacterControllerComponent characterController = SCR_CharacterControllerComponent.Cast(controller);
+		if (characterController)
+			characterController.ACE_Throw_PlayCook(grenade);
+
 		if (this != GetGame().GetPlayerController())
 			Rpc(RpcDo_ACE_Throw_Cook, RplComponent.Cast(grenade.FindComponent(RplComponent)).Id());
 	}
@@ -311,31 +305,6 @@ modded class SCR_PlayerController
 		if (!replica || replica.Id() != id)
 			return;
 
-		ACE_Throw_ConfirmCook(item);
-	}
-
-	//------------------------------------------------------------------------------------------------
-	//! Use the grenade's own safety lever or fuze pop once the server accepts cooking.
-	protected void ACE_Throw_ConfirmCook(IEntity grenade)
-	{
-		if (grenade == m_ACE_Throw_Live)
-			return;
-
-		m_ACE_Throw_Live = grenade;
-		m_ACE_Throw_CookSound = null;
-		if (this != GetGame().GetPlayerController())
-			return;
-
-		SoundComponent sound = SoundComponent.Cast(grenade.FindComponent(SoundComponent));
-		if (!sound)
-			return;
-
-		int eventIndex = sound.GetEventIndex("SOUND_THROWN");
-		if (eventIndex < 0)
-			return;
-
-		AudioHandle handle = sound.SoundEvent("SOUND_THROWN");
-		if (sound.IsHandleValid(handle))
-			m_ACE_Throw_CookSound = sound;
+		m_ACE_Throw_Live = item;
 	}
 }

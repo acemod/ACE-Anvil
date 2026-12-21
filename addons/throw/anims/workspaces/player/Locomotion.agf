@@ -1,0 +1,11 @@
+AnimSrcGraphFile {
+ Sheets {
+  AnimSrcGraphSheet Movements {
+   Nodes {
+    AnimSrcNodeBlendN ThrowFullbodyBN {
+     BlendWeight "AimY * (1 - AceThrowSwing)"
+    }
+   }
+  }
+ }
+}

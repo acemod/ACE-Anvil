@@ -1,0 +1,15 @@
+GenericEntity {
+ ID "1F80A73AAE197BBE"
+ components {
+  InventoryItemComponent "{51FAA3E3CF6F087A}" {
+   Attributes SCR_ItemAttributeCollection "{51FAA3E3C2D19BD4}" {
+    ItemAnimationAttributes ItemAnimationAttributes "{5284A988FFFB3DAC}" {
+     AnimationInstance "{6B35AD90EA7D2102}anims/AceThrow/Grenade.asi"
+    }
+   }
+  }
+  GrenadeMoveComponent "{1F80A73ADE35BFF1}" {
+   MinimalSpeedScale 0.1
+  }
+ }
+}

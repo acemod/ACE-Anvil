@@ -1,0 +1,13 @@
+AnimSrcGraph {
+ ControlTemplate AnimSrcGCT "{5190AC4BE1BF436F}" {
+  Variables {
+   AnimSrcGCTVarBool AceThrowLow {
+   }
+   AnimSrcGCTVarBool AceThrowSwing {
+   }
+  }
+ }
+ GraphFilesResourceNames + {
+  "{6B35AD90EA7D2101}anims/AceThrow/Underhand.agf"
+ }
+}

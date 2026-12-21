@@ -14,7 +14,7 @@ Equip a hand grenade. Hold the normal throw button to aim and release it to thro
 
 You start overhand at **5/5**. Underhand starts at **3/5**. Each style remembers its power for the session. Going prone forces overhand. Standing or crouching restores your preferred style. Alt freelook lets you look around without redirecting the throw.
 
-Cooking is enabled by default. Hold the throw button and press **R** to start the fuse. The line and landing dot turn orange when the fuse starts. If a mission disables cooking, R keeps its normal cancel binding. The timer continues during the swing and the grenade can explode in your hand. Holding aim alone leaves the fuse untouched.
+Cooking is enabled by default. Hold the throw button and press **R** to start the fuse. The line and landing dot turn orange and you hear the grenade's lever or fuse pop once. If you skip cooking, the pop plays on release instead. If a mission disables cooking, R keeps its normal cancel binding. The timer continues during the swing and the grenade can explode in your hand. Holding aim alone leaves the fuse untouched.
 
 ## Workbench attributes
 

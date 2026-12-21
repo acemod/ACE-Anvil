@@ -3,15 +3,14 @@ GameProject {
  GUID "6560F11CA641C66E"
  TITLE "ACE Doors"
  Dependencies {
-  "58D0FB3206B6F859"
+  "58D0FB3206B6F859" "60C4CE4888FF4621"
  }
  Configurations {
-  
   GameProjectConfig PC {
    WidgetManagerSettings WidgetManagerSettings "{AC4BE58770485E02}" {
     StringTables {
      StringTableDefinition "{62F93B0123BB0DBF}" {
-      StringTableSource "{82EA2E3394DB4584}Language/ACE_Doors_localization.st"
+      StringTableSource "{6A7DDA94641D48AA}Language/ACE_Doors_localization.st"
       Languages {
        LanguageDefinition "{62F93B012156A427}" {
         Code "cs_cz"
@@ -70,13 +69,13 @@ GameProject {
     }
    }
   }
-  GameProjectConfig XBOX_ONE {
+  GameProjectConfig XBOX_ONE : PC {
   }
-  GameProjectConfig XBOX_SERIES {
+  GameProjectConfig XBOX_SERIES : PC {
   }
-  GameProjectConfig PS4 {
+  GameProjectConfig PS4 : PC {
   }
-  GameProjectConfig PS5 {
+  GameProjectConfig PS5 : PC {
   }
   GameProjectConfig HEADLESS {
   }

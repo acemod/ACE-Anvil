@@ -1,11 +1,11 @@
 GenericEntity {
  ID "627CE52CCB2692FE"
  components {
-  SignalsManagerComponent "{655E050163DEE0CD}" {
-  }
   ActionsManagerComponent "{F32B667C3C823800}" {
    additionalActions {
-    ACE_AdjustDoorAction "{6560F161895D7624}" {
+    ACE_Doors_UseDoorAction "{6B35D002DA39CC21}" {
+    }
+    ACE_Doors_AdjustDoorAction "{6560F161895D7624}" {
      ParentContextList {
       "SCR_DoorUserAction"
      }
@@ -15,9 +15,6 @@ GenericEntity {
      Duration -1
      PerformPerFrame 1
      "Sort Priority" 2
-     "Signal name" "adjust"
-     m_fAdjustmentStep 0.05
-     m_bManualAdjustment 1
     }
    }
   }

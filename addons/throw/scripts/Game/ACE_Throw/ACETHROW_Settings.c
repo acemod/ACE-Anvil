@@ -37,8 +37,8 @@ class ACETHROW_Settings
 	[Attribute("0", UIWidgets.CheckBox, "Start in underhand mode. Prone always uses overhand.", category: "Throw")]
 	bool m_bStartUnderhand;
 
-	[Attribute("6", UIWidgets.Slider, "Degrees below aim for the underhand arc.", "0 30 1", category: "Throw")]
-	float m_fUnderhandDrop = 6;
+	[Attribute("4", UIWidgets.Slider, "Degrees below aim for the underhand arc.", "0 30 1", category: "Throw")]
+	float m_fUnderhandDrop = 4;
 
 	[Attribute("1", UIWidgets.CheckBox, "Allow players to start the fuse on a held timed grenade.", category: "Throw")]
 	bool m_bAllowCooking = true;

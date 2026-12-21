@@ -29,7 +29,7 @@ Open `addon.gproj` in Workbench. Edit **Configs/AceThrow.conf** for shared defau
 | Power | Overhand and underhand starting levels | 5 and 3 | 1 through the configured level count |
 | Power | Minimum and maximum speed | 15% and 100% | 10–100% of native launch speed, evenly spaced between endpoints |
 | Throw | Start underhand | Off | Choose the initial throwing style |
-| Throw | Underhand drop | 6° | 0–30° below aim |
+| Throw | Underhand drop | 4° | 0–30° below aim |
 | Throw | Allow cooking | On | Enable timed grenade cooking |
 
 Starting levels are capped at the configured level count. The maximum speed caps the minimum. For example, seven levels from 20% to 80% give 50% launch speed at level four. The preview and the server use the same scale.

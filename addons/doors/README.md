@@ -6,7 +6,7 @@ The standard Open and Close actions remain available. Holding Adjust without scr
 
 ## Setup
 
-Load ACE Core and ACE Doors on the server and clients. Use `addon.gproj` for release and `dev.gproj` with ACE Core Dev for development. Do not load both builds or combine this addon with Gray’s Adjustable Doors. They edit the same base prefab.
+Load ACE Doors on the server and clients. It requires only Arma Reforger. Use `addon.gproj` for release and `dev.gproj` for development. Do not load both builds or combine this addon with Gray’s Adjustable Doors. They edit the same base prefab.
 
 This is a development contribution based on [ACE-Anvil PR #218](https://github.com/acemod/ACE-Anvil/pull/218). It is not an official Workshop release.
 

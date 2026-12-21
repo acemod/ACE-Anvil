@@ -3,7 +3,7 @@ GameProject {
  GUID "6560F11CA641C66E"
  TITLE "ACE Doors"
  Dependencies {
-  "58D0FB3206B6F859" "60C4CE4888FF4621"
+  "58D0FB3206B6F859"
  }
  Configurations {
   GameProjectConfig PC {

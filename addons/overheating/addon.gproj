@@ -3,7 +3,7 @@ GameProject {
  GUID "68FD5E6A9F921F30"
  TITLE "ACE Overheating"
  Dependencies {
-  "65AD7D0D9941A380" "58D0FB3206B6F859"
+  "60C4CE4888FF4621" "58D0FB3206B6F859"
  }
  Configurations {
   GameProjectConfig PC {

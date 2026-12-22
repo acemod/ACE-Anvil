@@ -1,0 +1,22 @@
+AnimSrcGraphFile {
+ Sheets {
+  AnimSrcGraphSheet Movements {
+   Nodes {
+    AnimSrcNodeBlendT ThrowFullbodyBT {
+     Child1 "AceThrowingReach"
+    }
+    AnimSrcNodeBlend AceThrowingReach {
+     EditorPos 54.6 20
+     Child0 "ThrowSTM"
+     Child1 "ThrowingMovementSTM"
+     BlendWeight "(1 - ACE_Throwing_Effort) * 0.13 * (1 - ACE_Throwing_Swing)"
+     Optimization "Skip blended out"
+     SelectMainPath 0
+    }
+    AnimSrcNodeBlendN ThrowFullbodyBN {
+     BlendWeight "AimY * (1 - ACE_Throwing_Swing)"
+    }
+   }
+  }
+ }
+}

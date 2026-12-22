@@ -1,0 +1,83 @@
+GameProject {
+ ID "ACE_Throwing_Dev"
+ GUID "6B35AD90EA7C1F92"
+ TITLE "Ace Throwing Dev"
+ Dependencies {
+  "58D0FB3206B6F859" "65AD7D0D9941A380"
+ }
+ Configurations {
+  GameProjectConfig PC {
+   WidgetManagerSettings WidgetManagerSettings "{AC4BE58770485E02}" {
+    StringTables {
+     StringTableDefinition "{6B35AD90EA7D3151}" {
+      StringTableSource "{6B35AD90EA7D3100}Language/ACE_Throwing_localization.st"
+      Languages {
+       LanguageDefinition "{6B35AD90EA7D3140}" {
+        Code "en_us"
+        StringTableRuntime "{6B35AD90EA7D3110}Language/ACE_Throwing_localization.en_us.conf"
+       }
+       LanguageDefinition "{6B35AD90EA7D3141}" {
+        Code "cs_cz"
+        StringTableRuntime "{6B35AD90EA7D3111}Language/ACE_Throwing_localization.cs_cz.conf"
+       }
+       LanguageDefinition "{6B35AD90EA7D3142}" {
+        Code "de_de"
+        StringTableRuntime "{6B35AD90EA7D3112}Language/ACE_Throwing_localization.de_de.conf"
+       }
+       LanguageDefinition "{6B35AD90EA7D3143}" {
+        Code "es_es"
+        StringTableRuntime "{6B35AD90EA7D3113}Language/ACE_Throwing_localization.es_es.conf"
+       }
+       LanguageDefinition "{6B35AD90EA7D3144}" {
+        Code "fr_fr"
+        StringTableRuntime "{6B35AD90EA7D3114}Language/ACE_Throwing_localization.fr_fr.conf"
+       }
+       LanguageDefinition "{6B35AD90EA7D3145}" {
+        Code "it_it"
+        StringTableRuntime "{6B35AD90EA7D3115}Language/ACE_Throwing_localization.it_it.conf"
+       }
+       LanguageDefinition "{6B35AD90EA7D3146}" {
+        Code "ja_jp"
+        StringTableRuntime "{6B35AD90EA7D3116}Language/ACE_Throwing_localization.ja_jp.conf"
+       }
+       LanguageDefinition "{6B35AD90EA7D3147}" {
+        Code "ko_kr"
+        StringTableRuntime "{6B35AD90EA7D3117}Language/ACE_Throwing_localization.ko_kr.conf"
+       }
+       LanguageDefinition "{6B35AD90EA7D3148}" {
+        Code "pl_pl"
+        StringTableRuntime "{6B35AD90EA7D3118}Language/ACE_Throwing_localization.pl_pl.conf"
+       }
+       LanguageDefinition "{6B35AD90EA7D3149}" {
+        Code "pt_br"
+        StringTableRuntime "{6B35AD90EA7D3119}Language/ACE_Throwing_localization.pt_br.conf"
+       }
+       LanguageDefinition "{6B35AD90EA7D314A}" {
+        Code "ru_ru"
+        StringTableRuntime "{6B35AD90EA7D311A}Language/ACE_Throwing_localization.ru_ru.conf"
+       }
+       LanguageDefinition "{6B35AD90EA7D314B}" {
+        Code "uk_ua"
+        StringTableRuntime "{6B35AD90EA7D311B}Language/ACE_Throwing_localization.uk_ua.conf"
+       }
+       LanguageDefinition "{6B35AD90EA7D314C}" {
+        Code "zh_cn"
+        StringTableRuntime "{6B35AD90EA7D311C}Language/ACE_Throwing_localization.zh_cn.conf"
+       }
+      }
+     }
+    }
+   }
+  }
+  GameProjectConfig XBOX_ONE : PC {
+  }
+  GameProjectConfig XBOX_SERIES : PC {
+  }
+  GameProjectConfig PS4 : PC {
+  }
+  GameProjectConfig PS5 : PC {
+  }
+  GameProjectConfig HEADLESS {
+  }
+ }
+}

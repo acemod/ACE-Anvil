@@ -1,0 +1,9 @@
+SCR_ChimeraCharacter {
+ ID "520EC961A090B1EE"
+ components {
+  SCR_CharacterAnimationComponent "{520EA1D2F659C994}" {
+   AnimInstance "{6B35AD90EA7D2105}anims/AceThrowing/Recovery.asi"
+   StartNode "AceThrowingRoot"
+  }
+ }
+}

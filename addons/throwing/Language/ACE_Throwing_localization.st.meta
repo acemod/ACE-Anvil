@@ -1,0 +1,6 @@
+MetaFileClass {
+ Name "{6B35AD90EA7D3100}Language/ACE_Throwing_localization.st"
+ Configurations {
+  StringTableResourceClass PC {}
+ }
+}

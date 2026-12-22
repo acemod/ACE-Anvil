@@ -1,0 +1,14 @@
+AnimSetInstanceSource {
+ Template "{CD0E6C3490BF0847}anims/workspaces/player/player_main.ast"
+ ParentTemplates {
+  "{32965FEFBB738E5A}anims/workspaces/player/player_main.asi"
+ }
+ Lines {
+  AnimSetInstanceSource_Line "ThrowOverhand.Adj.ToProne" {
+   Resource "{C0518004A875EA7C}anims/AceThrowing/Scoop.anm"
+  }
+  AnimSetInstanceSource_Line "ThrowOverhand.Adj.ToErect" {
+   Resource "{C2D87E944532671E}anims/AceThrowing/LowReady.anm"
+  }
+ }
+}

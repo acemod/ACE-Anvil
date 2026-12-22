@@ -1,0 +1,64 @@
+AnimSrcGraphFile {
+ Sheets {
+  AnimSrcGraphSheet AceThrowing {
+   Nodes {
+    AnimSrcNodeBlendT AceThrowingRoot {
+     EditorPos 0 0
+     BlendTime "0.32"
+     BlendFn "S"
+     TriggerOn "ACE_Throwing_Low && Stance != 2"
+     TriggerOff "!ACE_Throwing_Low || Stance == 2"
+     Child0 "MasterControl"
+     Child1 "AceThrowingGesture"
+     Optimization "Always eval left"
+     SelectMainPath 0
+     PostEval 1
+    }
+    AnimSrcNodeStateMachine AceThrowingGesture {
+     EditorPos 3 1
+     states {
+      AnimSrcNodeState Ready {
+       EditorPos 3 3
+       Child "AceThrowingHold"
+       StartCondition "1"
+       TimeStorage "Real Time"
+       IsExit 0
+      }
+      AnimSrcNodeState Swing {
+       EditorPos 6 3
+       Child "AceThrowingScoop"
+       StartCondition "0"
+       TimeStorage "Real Time"
+       IsExit 0
+      }
+     }
+     transitions {
+      AnimSrcNodeTransition "{6B35AD90EA7D2103}" {
+       FromState "Ready"
+       ToState "Swing"
+       Duration "0.05"
+       StartTime "0"
+       Condition "ACE_Throwing_Swing"
+      }
+      AnimSrcNodeTransition "{6B35AD90EA7D2104}" {
+       FromState "Swing"
+       ToState "Ready"
+       Duration "0.2"
+       StartTime "0"
+       Condition "!ACE_Throwing_Swing"
+      }
+     }
+    }
+    AnimSrcNodeSource AceThrowingHold {
+     EditorPos 6 0
+     Source "ThrowOverhand.Adj.ToErect"
+    }
+    AnimSrcNodeSource AceThrowingScoop {
+     EditorPos 6 2
+     Source "ThrowOverhand.Adj.ToProne"
+     Looptype "No Loop"
+    }
+   }
+  }
+ }
+}

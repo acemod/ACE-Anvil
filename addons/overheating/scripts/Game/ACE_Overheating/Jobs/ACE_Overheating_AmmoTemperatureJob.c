@@ -23,7 +23,11 @@ class ACE_Overheating_AmmoTemperatureJob : ACE_IFrameJob
 	{
 		super.OnUpdate(timeSlice);
 		
-		if (!m_pContext.IsValid() || !m_pContext.m_pBarrel)
+		if (!m_pContext.IsValid() || !m_pContext.m_pBarrel || !m_pContext.m_pMuzzle)
+			return;
+
+		ACE_Overheating_BarrelComponentClass data = m_pContext.m_pBarrel.GetData();
+		if (!data || data.GetBulletMass() <= 0)
 			return;
 		
 		// Reset temperature when jammed or when chamber empty

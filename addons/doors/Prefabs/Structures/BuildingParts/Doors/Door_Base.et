@@ -1,0 +1,22 @@
+GenericEntity {
+ ID "627CE52CCB2692FE"
+ components {
+  ActionsManagerComponent "{F32B667C3C823800}" {
+   additionalActions {
+    ACE_Doors_UseDoorAction "{6B35D002DA39CC21}" {
+    }
+    ACE_Doors_AdjustDoorAction "{6560F161895D7624}" {
+     ParentContextList {
+      "SCR_DoorUserAction"
+     }
+     UIInfo UIInfo "{6560F1618D9B852B}" {
+      Name "#ACE_Doors-UserAction_Adjust"
+     }
+     Duration -1
+     PerformPerFrame 1
+     "Sort Priority" 2
+    }
+   }
+  }
+ }
+}

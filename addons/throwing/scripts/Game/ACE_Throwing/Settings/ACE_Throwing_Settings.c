@@ -41,11 +41,11 @@ class ACE_Throwing_Settings : ACE_ModSettings
 	[Attribute("100", UIWidgets.Slider, "Overhand speed at the highest level as a percentage of full speed.", "10 100 1", category: "Power")]
 	int m_iMaxSpeedPercent = 100;
 
-	[Attribute("17.7164", UIWidgets.Slider, "Underhand launch speed at the first level, as a percentage of full speed.", "10 100 0.01", category: "Power")]
-	float m_fUnderhandMinSpeedPercent = 17.7164;
+	[Attribute("18", UIWidgets.Slider, "Underhand launch speed at the first level, as a percentage of full speed.", "10 100 0.01", category: "Power")]
+	float m_fUnderhandMinSpeedPercent = 18;
 
-	[Attribute("59.1168", UIWidgets.Slider, "Underhand launch speed at the highest level, as a percentage of full speed.", "10 100 0.01", category: "Power")]
-	float m_fUnderhandMaxSpeedPercent = 59.1168;
+	[Attribute("62", UIWidgets.Slider, "Underhand launch speed at the highest level, as a percentage of full speed.", "10 100 0.01", category: "Power")]
+	float m_fUnderhandMaxSpeedPercent = 62;
 
 	[Attribute("1.15", UIWidgets.Slider, "Underhand power curve. 1 is linear. Higher values give finer control at low power.", "0.5 3 0.05", category: "Power")]
 	float m_fUnderhandPowerCurve = 1.15;

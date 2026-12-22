@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------------------------
 modded class SCR_CharacterCommandHandlerComponent
 {
+	protected static const float ACE_Throwing_PREVIEW_DELAY = 0.20;
 	// Keep both hands on the native pull until the ring clears the grenade.
 	protected static const float ACE_Throwing_PIN_PULL_TIME = 0.80;
 	// The stock pin pull still rotates the shoulder until the ready pose settles.
@@ -23,6 +24,12 @@ modded class SCR_CharacterCommandHandlerComponent
 	bool ACE_Throwing_IsHolding(IEntity grenade)
 	{
 		return m_ACE_Throwing_Held == grenade && IsThrowingAction();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	bool ACE_Throwing_IsPreviewReady()
+	{
+		return m_ACE_Throwing_Held && m_fACE_Throwing_Elapsed >= ACE_Throwing_PREVIEW_DELAY;
 	}
 
 	//------------------------------------------------------------------------------------------------

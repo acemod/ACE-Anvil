@@ -4,7 +4,7 @@ Ace Throwing adds a low underhand toss, adjustable throw power and a trajectory 
 
 ## Controls
 
-Equip a hand grenade. Hold the normal throw button to aim and release it to throw.
+Equip a hand grenade. Tap the throw button to throw without a preview. Hold it for 0.2 seconds to see the guide, then release to throw.
 
 | Control | Action |
 | --- | --- |
@@ -30,7 +30,7 @@ Open `addon.gproj` in Workbench. Edit **Configs/ACE/Settings.conf** for shared d
 | Power | Power levels | 5 | 2–20 steps |
 | Power | Overhand and underhand starting levels | 5 and 5 | 1 through the configured level count |
 | Power | Overhand minimum and maximum speed | 15% and 100% | 10–100% of native launch speed, evenly spaced between endpoints |
-| Power | Underhand minimum and maximum speed | 17.72% and 59.12% | 10–100% of native speed, independent of overhand |
+| Power | Underhand minimum and maximum speed | 18% and 62% | 10–100% of native speed, independent of overhand |
 | Power | Underhand power curve | 1.15 | 0.5–3. Use 1 for even speed steps or higher values for smaller steps near minimum power. |
 | Throwing | Start underhand | Off | Choose the initial throwing style |
 | Throwing | Underhand drop | 5° | Base angle below aim before loft (0–30°) |

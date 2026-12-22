@@ -186,6 +186,10 @@ modded class SCR_PlayerController
 				Rpc(RpcAsk_ACE_Throwing_Cook, replica.Id());
 		}
 
+		// Only delay the guide. Cooking and power selection remain available immediately.
+		if (!handler.ACE_Throwing_IsPreviewReady())
+			return;
+
 		if (!settings.m_bShortGuide && !settings.m_bShowTrajectory && !settings.m_bShowLandingDot)
 			return;
 

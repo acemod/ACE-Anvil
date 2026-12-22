@@ -32,14 +32,23 @@ class ACE_Throwing_Settings : ACE_ModSettings
 	[Attribute("5", UIWidgets.Slider, "Starting level for overhand throws. Limited to the configured number of levels.", "1 20 1", category: "Power")]
 	int m_iOverhandPower = 5;
 
-	[Attribute("3", UIWidgets.Slider, "Starting level for underhand throws. Limited to the configured number of levels.", "1 20 1", category: "Power")]
-	int m_iUnderhandPower = 3;
+	[Attribute("5", UIWidgets.Slider, "Starting level for underhand throws. Limited to the configured number of levels.", "1 20 1", category: "Power")]
+	int m_iUnderhandPower = 5;
 
-	[Attribute("15", UIWidgets.Slider, "Launch speed at level one as a percentage of full speed.", "10 100 1", category: "Power")]
+	[Attribute("15", UIWidgets.Slider, "Overhand speed at level one as a percentage of full speed.", "10 100 1", category: "Power")]
 	int m_iMinSpeedPercent = 15;
 
-	[Attribute("100", UIWidgets.Slider, "Launch speed at the highest level as a percentage of full speed.", "10 100 1", category: "Power")]
+	[Attribute("100", UIWidgets.Slider, "Overhand speed at the highest level as a percentage of full speed.", "10 100 1", category: "Power")]
 	int m_iMaxSpeedPercent = 100;
+
+	[Attribute("17.7164", UIWidgets.Slider, "Underhand launch speed at the first level, as a percentage of full speed.", "10 100 0.01", category: "Power")]
+	float m_fUnderhandMinSpeedPercent = 17.7164;
+
+	[Attribute("59.1168", UIWidgets.Slider, "Underhand launch speed at the highest level, as a percentage of full speed.", "10 100 0.01", category: "Power")]
+	float m_fUnderhandMaxSpeedPercent = 59.1168;
+
+	[Attribute("1.15", UIWidgets.Slider, "Underhand power curve. 1 is linear. Higher values give finer control at low power.", "0.5 3 0.05", category: "Power")]
+	float m_fUnderhandPowerCurve = 1.15;
 
 	[Attribute("0", UIWidgets.CheckBox, "Start in underhand mode. Prone always uses overhand.", category: "Throwing")]
 	bool m_bStartUnderhand;
@@ -47,8 +56,8 @@ class ACE_Throwing_Settings : ACE_ModSettings
 	[Attribute("5", UIWidgets.Slider, "Degrees below aim for the underhand arc.", "0 30 1", category: "Throwing")]
 	float m_fUnderhandDrop = 5;
 
-	[Attribute("20", UIWidgets.Slider, "Extra underhand loft near level aim in degrees. Reduces speed to preserve range.", "0 30 1", category: "Throwing")]
-	float m_fUnderhandLoft = 20;
+	[Attribute("22.5", UIWidgets.Slider, "Underhand loft in degrees at full power. Scales with power and fades at steep angles.", "0 30 0.5", category: "Throwing")]
+	float m_fUnderhandLoft = 22.5;
 
 	[Attribute("1", UIWidgets.CheckBox, "Allow players to start the fuse on a held timed grenade.", category: "Throwing")]
 	bool m_bAllowCooking = true;
@@ -87,6 +96,9 @@ class ACE_Throwing_Settings : ACE_ModSettings
 		m_iUnderhandPower = Math.ClampInt(m_iUnderhandPower, 1, m_iPowerLevels);
 		m_iMaxSpeedPercent = Math.ClampInt(m_iMaxSpeedPercent, 10, 100);
 		m_iMinSpeedPercent = Math.ClampInt(m_iMinSpeedPercent, 10, m_iMaxSpeedPercent);
+		m_fUnderhandMaxSpeedPercent = Math.Clamp(m_fUnderhandMaxSpeedPercent, 10, 100);
+		m_fUnderhandMinSpeedPercent = Math.Clamp(m_fUnderhandMinSpeedPercent, 10, m_fUnderhandMaxSpeedPercent);
+		m_fUnderhandPowerCurve = Math.Clamp(m_fUnderhandPowerCurve, 0.5, 3);
 		m_fShortGuideDistance = Math.Clamp(m_fShortGuideDistance, 1, 100);
 		m_fLineThickness = Math.Clamp(m_fLineThickness, 1, 8);
 		m_fDotRadius = Math.Clamp(m_fDotRadius, 0.02, 0.5);
@@ -99,9 +111,23 @@ class ACE_Throwing_Settings : ACE_ModSettings
 	}
 
 	//------------------------------------------------------------------------------------------------
-	float Scale(int power)
+	float PowerFraction(int power)
 	{
-		float fraction = (Math.ClampInt(power, 1, m_iPowerLevels) - 1.0) / (m_iPowerLevels - 1);
+		return (Math.ClampInt(power, 1, m_iPowerLevels) - 1.0) / (m_iPowerLevels - 1);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	float Scale(int power, bool underhand = false)
+	{
+		float fraction = PowerFraction(power);
+		if (underhand)
+		{
+			// Use the upper four fifths of the curve, normalized to the configured speed limits.
+			float start = Math.Pow(0.2, m_fUnderhandPowerCurve);
+			float value = Math.Pow(Math.Lerp(0.2, 1, fraction), m_fUnderhandPowerCurve);
+			return Math.Lerp(m_fUnderhandMinSpeedPercent, m_fUnderhandMaxSpeedPercent, (value - start) / (1 - start)) * 0.01;
+		}
+
 		return Math.Lerp(m_iMinSpeedPercent, m_iMaxSpeedPercent, fraction) * 0.01;
 	}
 }

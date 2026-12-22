@@ -1,6 +1,8 @@
 //------------------------------------------------------------------------------------------------
 modded class SCR_CharacterCommandHandlerComponent
 {
+	// Keep both hands on the native pull until the ring clears the grenade.
+	protected static const float ACE_Throwing_PIN_PULL_TIME = 0.80;
 	// The stock pin pull still rotates the shoulder until the ready pose settles.
 	protected static const float ACE_Throwing_READY_TIME = 1.20;
 	// Release before the native detach event, while the weapon manager still owns the grenade.
@@ -169,7 +171,7 @@ modded class SCR_CharacterCommandHandlerComponent
 			if (m_fACE_Throwing_Elapsed < ACE_Throwing_READY_TIME)
 			{
 				m_fACE_Throwing_Elapsed += pDt;
-				ACE_Throwing_Pose(m_bACE_Throwing_Underhand && m_fACE_Throwing_Elapsed > 0.38, false);
+				ACE_Throwing_Pose(m_bACE_Throwing_Underhand && m_fACE_Throwing_Elapsed > ACE_Throwing_PIN_PULL_TIME, false);
 				return active;
 			}
 
@@ -190,7 +192,7 @@ modded class SCR_CharacterCommandHandlerComponent
 			m_ACE_Throwing_Held = SCR_PlayerController.ACE_Throwing_Grenade(controller);
 			m_fACE_Throwing_Elapsed += pDt;
 			// Leave the initial two-handed pin pull visible.
-			ACE_Throwing_Pose(m_ACE_Throwing_Held && m_fACE_Throwing_Elapsed > 0.38 && m_ACE_Throwing_Player.ACE_Throwing_IsLow(), false);
+			ACE_Throwing_Pose(m_ACE_Throwing_Held && m_fACE_Throwing_Elapsed > ACE_Throwing_PIN_PULL_TIME && m_ACE_Throwing_Player.ACE_Throwing_IsLow(), false);
 			return active;
 		}
 

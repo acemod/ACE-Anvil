@@ -87,21 +87,16 @@ class ACE_Throwing_Pin
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected bool Transfer(ChimeraCharacter character)
+	protected bool Transfer()
 	{
-		// Transfer the pulled ring's orientation once. The finger alone drives it from here.
-		vector bind[4], ring[4], finger[4], body[4], item[4];
+		vector bind[4];
 		if (!m_Visual.GetAnimation() || !m_Visual.GetAnimation().GetBoneMatrix(m_iRing, bind))
 			return false;
-		if (!m_Item.GetAnimation().GetBoneMatrix(m_iRing, ring) || !character.GetAnimation().GetBoneMatrix(m_iFinger, finger))
-			return false;
 
-		m_Item.GetWorldTransform(item);
-		character.GetWorldTransform(body);
-		vector ringWorld[4], fingerWorld[4], grip[4], identity[4], inverseBind[4], local[4];
-		Math3D.MatrixMultiply4(item, ring, ringWorld);
-		Math3D.MatrixMultiply4(body, finger, fingerWorld);
-		Math3D.MatrixInvMultiply4(fingerWorld, ringWorld, grip);
+		// Stock pin-pull orientation relative to LeftHandIndex3. Center the ring on the finger
+		// instead of sampling the grenade as the right hand moves away.
+		vector grip[4], identity[4], inverseBind[4], local[4];
+		Math3D.AnglesToMatrix("93 -14 -134", grip);
 		grip[3] = vector.Zero;
 		Math3D.MatrixIdentity4(identity);
 		Math3D.MatrixInvMultiply4(bind, identity, inverseBind);
@@ -130,7 +125,7 @@ class ACE_Throwing_Pin
 			if (!m_Item.GetAnimation().GetBoneLocalMatrix(m_iPin, pin) || pin[3].LengthSq() < 0.0225)
 				return;
 
-			if (!Transfer(character))
+			if (!Transfer())
 				return;
 
 			m_bTransferred = true;

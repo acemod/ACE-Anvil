@@ -95,9 +95,9 @@ modded class SCR_PlayerController
 			return;
 
 		ACE_Throwing_Settings settings = ACE_Throwing_GetSettings();
-		float scale = settings.Scale(power);
+		float scale = settings.Scale(power, low);
 		if (low)
-			direction = ACE_Throwing_Trajectory.Lob(character, direction, settings.m_fUnderhandLoft, scale);
+			direction = ACE_Throwing_Trajectory.Lob(direction, settings, power);
 
 		controller.GetWeaponManagerComponent().Throw(direction, scale);
 	}
@@ -191,9 +191,9 @@ modded class SCR_PlayerController
 
 		bool low = ACE_Throwing_IsLow();
 		vector direction = ACE_Throwing_Trajectory.Direction(character, low, settings.m_fUnderhandDrop);
-		float scale = settings.Scale(power);
+		float scale = settings.Scale(power, low);
 		if (low)
-			direction = ACE_Throwing_Trajectory.Lob(character, direction, settings.m_fUnderhandLoft, scale);
+			direction = ACE_Throwing_Trajectory.Lob(direction, settings, power);
 
 		vector origin = ACE_Throwing_Trajectory.Origin(character, grenade, direction, low);
 		vector velocity = ACE_Throwing_Trajectory.PreviewVelocity(character, origin, direction, scale);

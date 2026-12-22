@@ -12,7 +12,7 @@ Equip a hand grenade. Hold the normal throw button to aim and release it to thro
 | Mouse wheel while aiming | Adjust the current style's power by one level per tick |
 | R while aiming, if cooking is enabled | Start the fuse on a timed grenade |
 
-You start overhand at **5/5**. Underhand starts at **3/5**. Each style remembers its power for the session. Going prone forces overhand. Standing or crouching restores your preferred style. Alt freelook lets you look around without redirecting the throw.
+You start overhand at **5/5**. Underhand starts at **5/5**. Each style remembers its power for the session. Going prone forces overhand. Standing or crouching restores your preferred style. Alt freelook lets you look around without redirecting the throw.
 
 Cooking is enabled by default. Hold the throw button and press **R** to start the fuse. The line and landing dot turn orange and nearby players hear the grenade's lever or fuse pop once, including the thrower. If you skip cooking, the pop plays on release instead. If a mission disables cooking, R keeps its normal cancel binding. The timer continues during the swing and the grenade can explode in your hand. Holding aim alone leaves the fuse untouched.
 
@@ -28,14 +28,18 @@ Open `addon.gproj` in Workbench. Edit **Configs/ACE/Settings.conf** for shared d
 | Preview | Line thickness and dot radius | 2 px and 0.11 m | 1–8 px and 0.02–0.50 m |
 | Preview | Preview color and live color | White at 50% opacity and opaque orange | Color pickers with opacity |
 | Power | Power levels | 5 | 2–20 steps |
-| Power | Overhand and underhand starting levels | 5 and 3 | 1 through the configured level count |
-| Power | Minimum and maximum speed | 15% and 100% | 10–100% of native launch speed, evenly spaced between endpoints |
+| Power | Overhand and underhand starting levels | 5 and 5 | 1 through the configured level count |
+| Power | Overhand minimum and maximum speed | 15% and 100% | 10–100% of native launch speed, evenly spaced between endpoints |
+| Power | Underhand minimum and maximum speed | 17.72% and 59.12% | 10–100% of native speed, independent of overhand |
+| Power | Underhand power curve | 1.15 | 0.5–3. Use 1 for even speed steps or higher values for smaller steps near minimum power. |
 | Throwing | Start underhand | Off | Choose the initial throwing style |
 | Throwing | Underhand drop | 5° | Base angle below aim before loft (0–30°) |
-| Throwing | Underhand loft | 20° | Adds 0–30° near level aim and reduces speed to keep a similar landing distance on flat ground. Fades out for steep throws. Set to 0° for the original arc. |
+| Throwing | Underhand loft | 22.5° | Scales from 12.5° to 22.5° with the default settings. Fades at steep angles. Set to 0° to disable loft. |
 | Throwing | Allow cooking | On | Enable timed grenade cooking |
 
-Starting levels are capped at the configured level count. The maximum speed caps the minimum. For example, seven levels from 20% to 80% give 50% launch speed at level four. The preview and the server use the same scale.
+Starting levels are capped at the configured level count. Each style has its own speed limits. The maximum caps the minimum within that style. The preview and release use the same power and angle calculations.
+
+At level aim, the default underhand throw adds 7.5° at level one, 12.5° at level three and 17.5° at level five after subtracting the 5° drop. The grenade leaves from waist height. A soft toss stays low, while a stronger toss rises higher. Actual contact depends on stance, aim, terrain and the grenade's physics.
 
 **Upgrading from a test build** — The former `$profile:AceThrowing.json` file is ignored. Move any custom cooking and landing dot preferences into the attributes. The addon has no dedicated marker or cancel keys.
 

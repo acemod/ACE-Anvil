@@ -38,43 +38,15 @@ class ACE_Throwing_Trajectory
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Raise the arc without buying extra range. Solve for the same first contact on level ground.
-	static vector Lob(ChimeraCharacter character, vector direction, float lift, inout float scale)
+	//! A soft toss passes low. Stronger throws rise further without changing the hand animation.
+	static vector Lob(vector direction, ACE_Throwing_Settings settings, int power)
 	{
 		vector angles = direction.VectorToAngles().MapAngles();
-		// Preserve deliberate steep throws and avoid folding the aim back over the player.
+		float lift = settings.m_fUnderhandLoft * Math.Lerp(12.5 / 22.5, 1, settings.PowerFraction(power));
+		// Preserve deliberate high and low aim, with no discontinuity at the limit.
 		lift *= Math.Clamp((40 - Math.AbsFloat(angles[1])) / 34, 0, 1);
-		if (lift <= 0)
-			return direction;
-
-		float eyeHeight = character.EyePosition()[1] - character.GetOrigin()[1];
-		float height = UnderhandHeight(eyeHeight);
-		vector acceleration = PhysicsWorld.GetGravity(GetGame().GetWorldEntity());
-		float gravity = -acceleration[1];
-		if (gravity <= 0 || scale <= 0)
-			return direction;
-
-		// Account for the weapon manager's eye-relative target before comparing slopes.
-		vector targetOffset = Vector(0, eyeHeight - height, 0);
-		vector oldPath = direction * STOCK_SPEED + targetOffset;
-		oldPath.Normalize();
-		float speed = STOCK_SPEED * scale;
-		float vertical = speed * oldPath[1];
-		float time = (vertical + Math.Sqrt(vertical * vertical + 2 * gravity * height)) / gravity;
-		float range = speed * Math.Sqrt(1 - oldPath[1] * oldPath[1]) * time;
-
 		angles[1] = angles[1] + lift;
-		vector raised = angles.AnglesToVector();
-		vector newPath = raised * STOCK_SPEED + targetOffset;
-		newPath.Normalize();
-		float horizontal = Math.Sqrt(1 - newPath[1] * newPath[1]);
-		float travel = range / horizontal;
-		float fall = height + travel * newPath[1];
-		if (fall <= 0)
-			return direction;
-
-		scale = Math.Clamp(travel * Math.Sqrt(gravity / (2 * fall)) / STOCK_SPEED, 0.1, scale);
-		return raised;
+		return angles.AnglesToVector();
 	}
 
 	//------------------------------------------------------------------------------------------------

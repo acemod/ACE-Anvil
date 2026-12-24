@@ -14,7 +14,8 @@ class ACE_Captives_EscortCaptiveUserAction : ScriptedUserAction
 		if (ownerChar == user)
 			return false;
 		
-		if (ownerChar.IsInVehicle() && !ACE_AnimationTools.GetHelperCompartment(ownerChar))
+		// Only captives in tied state can be escorted, which excludes those that are seated in vehicles
+		if (!ACE_AnimationTools.GetHelperCompartment(ownerChar))
 			return false;
 		
 		SCR_CharacterControllerComponent ownerCharController = SCR_CharacterControllerComponent.Cast(ownerChar.GetCharacterController());

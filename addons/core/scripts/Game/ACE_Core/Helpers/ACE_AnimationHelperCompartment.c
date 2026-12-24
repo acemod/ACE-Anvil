@@ -21,6 +21,7 @@ class ACE_AnimationHelperCompartment : GenericEntity
 
 	protected static const int SEARCH_POS_RADIUS_M = 5; // Search radius for safe position for dropping performer
 	protected static const float HELPER_DELETION_DELAY_MS = 1000; // Delay for helper to get deleted after release
+	protected static const float TERMINATION_RETRY_DELAY_MS = 100; // Delay between attempts for moving performer out
 	
 	//------------------------------------------------------------------------------------------------
 	//! Move performer into compartment and attach handlers
@@ -87,10 +88,6 @@ class ACE_AnimationHelperCompartment : GenericEntity
 	//! Terminates animation
 	void Terminate()
 	{
-		// Reschedule termination when init is not yet done, for instance, when called before the character is moving in
-		if (!m_bInitDone)
-			GetGame().GetCallqueue().CallLater(Terminate, 100);
-		
 		if (!m_pPerformer)
 		{
 			OnCompartmentLeft();
@@ -103,6 +100,13 @@ class ACE_AnimationHelperCompartment : GenericEntity
 			OnCompartmentLeft();
 			return;
 		}
+		
+		// Moving out can fail when the performer is about to move in or has only just done so, hence we retry until they have left
+		GetGame().GetCallqueue().Remove(Terminate);
+		GetGame().GetCallqueue().CallLater(Terminate, TERMINATION_RETRY_DELAY_MS);
+		
+		if (!m_bInitDone || compartmentAccess.ACE_IsGettingIn() || compartmentAccess.ACE_IsGettingOut())
+			return;
 		
 		if (!m_bForceRagdollOnTermination && m_pPerformer.GetCharacterController().GetLifeState() == ECharacterLifeState.ALIVE)
 			compartmentAccess.ACE_GetOutVehicle(EGetOutType.ANIMATED, -1, ECloseDoorAfterActions.INVALID, false);
@@ -135,6 +139,7 @@ class ACE_AnimationHelperCompartment : GenericEntity
 	//! Clean-up when the peformer has left the compartment
 	protected void OnCompartmentLeft()
 	{
+		GetGame().GetCallqueue().Remove(Terminate);
 		DetachHandlers();
 		
 		if (m_OnTerminated)

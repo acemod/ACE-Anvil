@@ -4,6 +4,8 @@ class ACE_Captives_CaptiveSystem : GameSystem
 {
 	protected ref map<SCR_ChimeraCharacter, ref ACE_Captives_CaptiveSystemCharacterWrapper> m_aCaptives = new map<SCR_ChimeraCharacter, ref ACE_Captives_CaptiveSystemCharacterWrapper>();
 	
+	protected static const float TIE_RETRY_DELAY_MS = 100; // Delay between attempts for moving captive to tied state
+	
 	//------------------------------------------------------------------------------------------------
 	static ACE_Captives_CaptiveSystem GetInstance(ChimeraWorld world)
 	{
@@ -26,13 +28,9 @@ class ACE_Captives_CaptiveSystem : GameSystem
 		if (previousLifeState == newLifeState)
 			return;
 		
-		SCR_CompartmentAccessComponent compartmentAccess = SCR_CompartmentAccessComponent.Cast(char.GetCompartmentAccessComponent());
-		if (!compartmentAccess)
-			return;
-		
 		// Move revived characters outside of vehicles to tied state
-		if (newLifeState == ECharacterLifeState.ALIVE && (!compartmentAccess.GetVehicle() || ACE_AnimationTools.GetHelperCompartment(char)))
-			ACE_AnimationTools.AnimateWithHelperCompartment(ACE_EAnimationHelperID.TIED, char);
+		if (newLifeState == ECharacterLifeState.ALIVE)
+			MoveToTiedState(char);
 		// Unregister dead characters
 		else if (newLifeState == ECharacterLifeState.DEAD)
 			Unregister(char);
@@ -48,7 +46,46 @@ class ACE_Captives_CaptiveSystem : GameSystem
 		
 		// Stop captivity if we are transitioning to surrender
 		if (charController.ACE_Captives_HasSurrendered())
+		{
 			Unregister(char);
+			return;
+		}
+		
+		// Has to be delayed, since the character is still attached to the compartment at this point
+		GetGame().GetCallqueue().CallLater(MoveToTiedState, TIE_RETRY_DELAY_MS, false, char);
+	}
+	
+	//------------------------------------------------------------------------------------------------
+	//! Put conscious captive outside of vehicles in tied state
+	//! Retries while the character is in ragdoll or moving in or out of a compartment, as they cannot enter the helper until then
+	protected void MoveToTiedState(SCR_ChimeraCharacter char)
+	{
+		if (!char || !m_aCaptives.Contains(char))
+			return;
+		
+		SCR_CharacterControllerComponent charController = SCR_CharacterControllerComponent.Cast(char.GetCharacterController());
+		if (!charController || charController.GetLifeState() != ECharacterLifeState.ALIVE)
+			return;
+		
+		SCR_CompartmentAccessComponent compartmentAccess = SCR_CompartmentAccessComponent.Cast(char.GetCompartmentAccessComponent());
+		if (!compartmentAccess)
+			return;
+		
+		if (compartmentAccess.ACE_IsGettingIn() || compartmentAccess.ACE_IsGettingOut() || charController.GetAnimationComponent().IsRagdollActive())
+		{
+			GetGame().GetCallqueue().CallLater(MoveToTiedState, TIE_RETRY_DELAY_MS, false, char);
+			return;
+		}
+		
+		ACE_AnimationHelperCompartment helper = ACE_AnimationTools.GetHelperCompartment(char);
+		if (ACE_Captives_TiedHelperCompartment.Cast(helper))
+			return;
+		
+		// Captives stay seated in vehicles
+		if (compartmentAccess.GetVehicle() && !helper)
+			return;
+		
+		ACE_AnimationTools.AnimateWithHelperCompartment(ACE_EAnimationHelperID.TIED, char);
 	}
 	
 	//------------------------------------------------------------------------------------------------
